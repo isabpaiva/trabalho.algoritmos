@@ -40,6 +40,7 @@ void salvarCampo(const vector<vector<char>>& v)
     cout << "Erro ao abrir o arquivo!" << endl;
     return;
     }
+    arquivo << v.size() << " " << v[0].size() << endl;
     for(int i = 0; i < v.size(); i++)
     {
         for(int j = 0; j < v[i].size(); j++)
@@ -60,6 +61,8 @@ void lerCampo(vector<vector<char>>& v)
     cout << "Erro ao abrir o arquivo!" << endl;
     return;
     }
+    int linhas, colunas;
+    cin>>linhas>>colunas;
     char caractere;
     for(int i=0; i<v.size(); i++)
     {
@@ -73,7 +76,10 @@ void lerCampo(vector<vector<char>>& v)
     
 }
 int main()
-{    bool opcao_jogar = false;
+{   bool opcao_jogar = false;
+    char opcao_matriz;
+    int colunas, linhas, bombas; 
+    vector<vector <char>>v;
 
     do {
         cout << "==============================================================" << endl;
@@ -91,21 +97,40 @@ int main()
         cout << endl;
         cout << " Esta pronto(a)?" << endl;
         cout << "Vamos montar sua grade!" << endl;
-    int colunas, linhas, bombas;
-    srand(time(0));//quando executar o programa em momentos diferentes, ele tem sementes diferentes 
-    do
-    {
-    cin>>colunas>>linhas>>bombas;
-    if(!campoValido(colunas, linhas, bombas))
-    {
-        cout<<"Campo inválido! Tente novamente"<<endl;
-    }
-    }while(!campoValido(colunas, linhas, bombas));
-    
-    vector<vector <char>>v (linhas, vector<char>(colunas,'0'));
+        cout << "Digite \"P\" se voce deseja utilizar uma matriz pre-pronta ou digite \"N\" para gerar uma matriz aleatoria)" << endl;
+        
+        cin >> opcao_matriz;
+        
 
-    bombasAleatorias(v,bombas,linhas,colunas);
-    salvarCampo(v);
+        switch(opcao_matriz) { //DEBUG ambos casos de entrada precisao de validacao
+            case 'P': // caso onde usa matriz pre-pronta
+            cout << "Informe o nome do arquivo que contem a matriz pre-pronta: ";
+                cin >> nome_arquivo;
+                funcao_2(tam, nome_arquivo); // le a matriz de bombas no arquivo, tambem salva o tamanho da matriz no vetor tam
+            break;
+
+            case 'N': // caso onde usa matriz aleatoria
+            srand(time(0));//quando executar o programa em momentos diferentes, ele tem sementes diferentes 
+            do
+            {
+            cout << "Digite o numero de colunas: ";
+            cin >> colunas;
+            cout << "Digite o numero de linhas: ";
+            cin >> linhas;
+            cout << "Digite o numero de bombas: ";
+            cin >> bombas;
+            if(!campoValido(colunas, linhas, bombas))
+            {
+                cout<<"Campo inválido! Tente novamente"<<endl;
+            }
+            }while(!campoValido(colunas, linhas, bombas));
+            
+            v = vector<vector <char>>(linhas, vector<char>(colunas,'0'));
+
+            bombasAleatorias(v,bombas,linhas,colunas);
+            salvarCampo(v);
+            break;
+        }
     //teste:
     for(int i = 0; i < linhas; i++)
     {
