@@ -1,29 +1,124 @@
 #include <iostream>
-#include <cstring>
 #include <vector>
-
+#include <cstdlib>//rand() e srand()
+#include <ctime>
+#include <fstream>
 using namespace std;
-
-//cria matriz de bomba - giovanna
-void funcao_1(int tam[2], int bombas, char nome_arquivo[]) {
+//validar a existência do campo dinâmico
+bool campoValido(int colunas,int linhas, int bombas)
+{
+    if(colunas>0 && linhas>0 && bombas<linhas*colunas && bombas>0 && colunas<=50 && linhas<=50)
+    {
+        return true;
+    }
+    else
+    {
+        return false;
+    }
+}
+//distribuição aleatória das bombas, nesse caso para a matriz ser modificada na main, ela precisa ser passada para a função por referência
+void bombasAleatorias(vector<vector<char>>&v, int bombas, int linhas, int colunas)
+{
+   //gerar número aleatório para a coluna e para linha que indicam a posição de cada bomba
+   int distribuidas = 0;
+   while(distribuidas<bombas)
+   {
+    int linha = rand()%linhas;//0 até linhas-1
+    int coluna = rand()%colunas;//0 até colunas-1 
+    if(v[linha][coluna]=='0')
+    {
+        v[linha][coluna] = 'P';
+        distribuidas++;
+    }
+   }
+}
+void salvarCampo(const vector<vector<char>>& v)
+{
+    ofstream arquivo("campo.txt");
+    if(!arquivo.is_open())
+    {
+    cout << "Erro ao abrir o arquivo!" << endl;
     return;
-}
+    }
+    for(int i = 0; i < v.size(); i++)
+    {
+        for(int j = 0; j < v[i].size(); j++)
+        {
+            arquivo << v[i][j] << " ";
+        }
 
-//le arquivo com matriz de bombas e "retorna" o tamanho - giovanna
-void funcao_2(int tam[2], char nome_arquivo[]) {
+        arquivo << endl;
+    }
+
+    arquivo.close();
+}
+void lerCampo(vector<vector<char>>& v)
+{
+    ifstream arquivo("campo.txt");
+    if(!arquivo.is_open())
+    {
+    cout << "Erro ao abrir o arquivo!" << endl;
     return;
+    }
+    char caractere;
+    for(int i=0; i<v.size(); i++)
+    {
+        for(int j=0; j<v[i].size();j++)
+        {
+        arquivo >> caractere; 
+        v[i][j]=caractere;
+        }
+    }
+    arquivo.close();
+    
+}
+int main()
+{    bool opcao_jogar = false;
+
+    do {
+        cout << "==============================================================" << endl;
+        cout << "|                  *** SEMESTRE MINADO ***                    |" << endl;
+        cout << "|         Sobreviva ao periodo sem cair nas provas!           |" << endl;
+        cout << "==============================================================" << endl << endl;
+        cout << "Bem-vindo(a) a vida universitaria!" << endl;
+        cout << "O semestre comecou e o calendario esta cheio de armadilhas." << endl;
+        cout << "Seu objetivo: abrir todas as semanas seguras do semestre sem pisar em nenhuma PROVA SURPRESA (as minas do jogo)." << endl;
+        cout << endl;
+        cout << "COMO JOGAR:" << endl;
+        cout << "- Os numeros mostram quantas provas estao escondidas ao redor." << endl;   
+        cout << "- Se abrir uma casa com PROVA (*), voce pega DP na hora!  " << endl;
+        cout << "- Use a bandeira (F) para marcar onde voce suspeita que tem prova e nao esquecer de estudar." << endl;
+        cout << endl;
+        cout << " Esta pronto(a)?" << endl;
+        cout << "Vamos montar sua grade!" << endl;
+    int colunas, linhas, bombas;
+    srand(time(0));//quando executar o programa em momentos diferentes, ele tem sementes diferentes 
+    do
+    {
+    cin>>colunas>>linhas>>bombas;
+    if(!campoValido(colunas, linhas, bombas))
+    {
+        cout<<"Campo inválido! Tente novamente"<<endl;
+    }
+    }while(!campoValido(colunas, linhas, bombas));
+    
+    vector<vector <char>>v (linhas, vector<char>(colunas,'0'));
+
+    bombasAleatorias(v,bombas,linhas,colunas);
+    salvarCampo(v);
+    //teste:
+    for(int i = 0; i < linhas; i++)
+    {
+    for(int j = 0; j < colunas; j++)
+    {
+        cout << v[i][j] << " ";
+    }
+    cout << endl;
+    }
+}
 }
 
-//le arquivo com matriz de bombas e "retorna" a matriz de bombas - giovanna
-int funcao_3(int tam[2], vector<vector<bool>> matriz_bombas, char nome_arquivo[]) {
-    return 0;
-}
-
-//"retorna" a matriz de numeros baseado na matriz de bombas - giovanna
-void funcao_4(int tam[2], vector<vector<bool>> matriz_bombas, vector<vector<int>> matriz_num) {
-    return;
-}
-
+/*
 //imprime o campo minado - isabella
 void funcao_5(int tam[2], vector<vector<bool>> matriz_bombas, vector<vector<bool>> matriz_bandeiras, vector<vector<bool>> matriz_reveladas, vector<vector<int>> matriz_num) {
     return;
@@ -45,25 +140,7 @@ bool funcao_8(int pos[2], vector<vector<bool>> matriz_reveladas, vector<vector<b
 }
 
 int main() {
-    bool opcao_jogar = false;
-
-    do {
-        cout << "==============================================================" << endl;
-        cout << "|                  *** SEMESTRE MINADO ***                    |" << endl;
-        cout << "|         Sobreviva ao periodo sem cair nas provas!           |" << endl;
-        cout << "==============================================================" << endl << endl;
-        cout << "Bem-vindo(a) a vida universitaria!" << endl;
-        cout << "O semestre comecou e o calendario esta cheio de armadilhas." << endl;
-        cout << "Seu objetivo: abrir todas as semanas seguras do semestre sem pisar em nenhuma PROVA SURPRESA (as minas do jogo)." << endl;
-        cout << endl;
-        cout << "COMO JOGAR:" << endl;
-        cout << "- Os numeros mostram quantas provas estao escondidas ao redor." << endl;   
-        cout << "- Se abrir uma casa com PROVA (*), voce pega DP na hora!  " << endl;
-        cout << "- Use a bandeira (F) para marcar onde voce suspeita que tem prova e nao esquecer de estudar." << endl;
-        cout << endl;
-        cout << " Esta pronto(a)?" << endl;
-        cout << "Pressione ENTER para montar sua grade!" << endl;
-
+    
         cout << "Digite \"P\" se voce deseja utilizar uma matriz pre-pronta ou digite \"N\" para gerar uma matriz aleatoria)" << endl;
         char opcao_matriz;
         cin >> opcao_matriz; //DEBUG precisa de validacao
@@ -185,65 +262,5 @@ int main() {
     } while(opcao_jogar);
 }
 
+*/
 
-
-/* CÓDIGO DESENVOLVIDO PELA GIO QUE ELA COLOCOU NO GRUPO:
-
-#include <iostream>
-#include <vector>
-#include <cstdlib>//rand() e srand()
-#include <ctime>
-using namespace std;
-//validar a existência do campo dinâmico
-bool campoValido(int colunas,int linhas, int bombas)
-{
-    if(colunas>0 && linhas>0 && bombas<linhas*colunas && bombas>0 && colunas<=50 && linhas<=50)
-    {
-        return true;
-    }
-    else
-    {
-        return false;
-    }
-}
-//distribuição aleatória das bombas, nesse caso para a matriz ser modificada na main, ela precisa ser passada para a função por referência
-void bombasAleatorias(vector<vector<char>>&v, int bombas, int linhas, int colunas)
-{
-   //gerar número aleatório para a coluna e para linha que indicam a posição de cada bomba
-   int distribuidas = 0;
-   while(distribuidas<bombas)
-   {
-    int linha = rand()%linhas;//0 até linhas-1
-    int coluna = rand()%colunas;//0 até colunas-1 
-    if(v[linha][coluna]=='0')
-    {
-        v[linha][coluna] = 'B';
-        distribuidas++;
-    }
-   }
-}
-int main()
-{   int colunas, linhas, bombas;
-    srand(time(0));//quando executar o programa em momentos diferentes, ele tem sementes diferentes 
-    do
-    {
-    cin>>colunas>>linhas>>bombas;
-    if(!campoValido(colunas, linhas, bombas))
-    {
-        cout<<"Campo inválido! Tente novamente"<<endl;
-    }
-    }while(!campoValido(colunas, linhas, bombas));
-    
-    vector<vector <char>>v (linhas, vector<char>(colunas,'0'));
-
-    bombasAleatorias(v,bombas,linhas,colunas);
-    //teste:
-    for(int i = 0; i < linhas; i++)
-    {
-    for(int j = 0; j < colunas; j++)
-    {
-        cout << v[i][j] << " ";
-    }
-    cout << endl;
-    }
-} */ 
