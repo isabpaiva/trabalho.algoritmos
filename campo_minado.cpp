@@ -168,3 +168,66 @@ int main() {
         
     } while(opcao_jogar);
 }
+
+
+
+/* CÓDIGO DESENVOLVIDO PELA GIO QUE ELA COLOCOU NO GRUPO:
+
+#include <iostream>
+#include <vector>
+#include <cstdlib>//rand() e srand()
+#include <ctime>
+using namespace std;
+//validar a existência do campo dinâmico
+bool campoValido(int colunas,int linhas, int bombas)
+{
+    if(colunas>0 && linhas>0 && bombas<linhas*colunas && bombas>0 && colunas<=50 && linhas<=50)
+    {
+        return true;
+    }
+    else
+    {
+        return false;
+    }
+}
+//distribuição aleatória das bombas, nesse caso para a matriz ser modificada na main, ela precisa ser passada para a função por referência
+void bombasAleatorias(vector<vector<char>>&v, int bombas, int linhas, int colunas)
+{
+   //gerar número aleatório para a coluna e para linha que indicam a posição de cada bomba
+   int distribuidas = 0;
+   while(distribuidas<bombas)
+   {
+    int linha = rand()%linhas;//0 até linhas-1
+    int coluna = rand()%colunas;//0 até colunas-1 
+    if(v[linha][coluna]=='0')
+    {
+        v[linha][coluna] = 'B';
+        distribuidas++;
+    }
+   }
+}
+int main()
+{   int colunas, linhas, bombas;
+    srand(time(0));//quando executar o programa em momentos diferentes, ele tem sementes diferentes 
+    do
+    {
+    cin>>colunas>>linhas>>bombas;
+    if(!campoValido(colunas, linhas, bombas))
+    {
+        cout<<"Campo inválido! Tente novamente"<<endl;
+    }
+    }while(!campoValido(colunas, linhas, bombas));
+    
+    vector<vector <char>>v (linhas, vector<char>(colunas,'0'));
+
+    bombasAleatorias(v,bombas,linhas,colunas);
+    //teste:
+    for(int i = 0; i < linhas; i++)
+    {
+    for(int j = 0; j < colunas; j++)
+    {
+        cout << v[i][j] << " ";
+    }
+    cout << endl;
+    }
+} */ 
