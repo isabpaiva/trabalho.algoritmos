@@ -3,6 +3,7 @@
 #include <cstdlib>//rand() e srand()
 #include <ctime>
 #include <fstream>
+#include <string>
 using namespace std;
 //validar a existência do campo dinâmico
 bool campoValido(int colunas,int linhas, int bombas)
@@ -53,16 +54,17 @@ void salvarCampo(const vector<vector<char>>& v)
 
     arquivo.close();
 }
-void lerCampo(vector<vector<char>>& v)
+void lerCampo(vector<vector<char>>& v, string nome_arquivo)
 {
-    ifstream arquivo("campo.txt");
+    ifstream arquivo(nome_arquivo);
     if(!arquivo.is_open())
     {
     cout << "Erro ao abrir o arquivo!" << endl;
     return;
     }
     int linhas, colunas;
-    cin>>linhas>>colunas;
+    arquivo>>linhas>>colunas;
+    v = vector<vector<char>>(linhas, vector<char>(colunas, '0'));
     char caractere;
     for(int i=0; i<v.size(); i++)
     {
@@ -80,6 +82,8 @@ int main()
     char opcao_matriz;
     int colunas, linhas, bombas; 
     vector<vector <char>>v;
+    string nome_arquivo;
+
 
     do {
         cout << "==============================================================" << endl;
@@ -106,7 +110,7 @@ int main()
             case 'P': // caso onde usa matriz pre-pronta
             cout << "Informe o nome do arquivo que contem a matriz pre-pronta: ";
                 cin >> nome_arquivo;
-                funcao_2(tam, nome_arquivo); // le a matriz de bombas no arquivo, tambem salva o tamanho da matriz no vetor tam
+                lerCampo(v, nome_arquivo); // le a matriz de bombas no arquivo
             break;
 
             case 'N': // caso onde usa matriz aleatoria
@@ -132,15 +136,15 @@ int main()
             break;
         }
     //teste:
-    for(int i = 0; i < linhas; i++)
+    for(int i = 0; i < v.size(); i++)
     {
-    for(int j = 0; j < colunas; j++)
+    for(int j = 0; j < v[i].size(); j++)
     {
         cout << v[i][j] << " ";
     }
     cout << endl;
     }
-}
+}while(opcao_jogar == true);
 }
 
 /*
