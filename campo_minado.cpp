@@ -173,37 +173,6 @@ bool funcao_8(int pos[2], vector<vector<bool>> matriz_reveladas, vector<vector<b
 }
 
 int main() {
-    
-        cout << "Digite \"P\" se voce deseja utilizar uma matriz pre-pronta ou digite \"N\" para gerar uma matriz aleatoria)" << endl;
-        char opcao_matriz;
-        cin >> opcao_matriz; //DEBUG precisa de validacao
-        
-        int tam[2]; // tamanho da matriz, indice 0 e equivalente ao numero de linhas e o indice 1 e equivalente ao numero de colunas
-        char nome_arquivo[100];
-        int bombas = 0;
-
-        switch(opcao_matriz) { //DEBUG ambos casos de entrada precisao de validacao
-            case 'p': // caso onde usa matriz pre-pronta
-            case 'P':
-                cout << "Informe o nome do arquivo que contem a matriz pre-pronta: ";
-                cin >> nome_arquivo;
-                funcao_2(tam, nome_arquivo); // le a matriz de bombas no arquivo, tambem salva o tamanho da matriz no vetor tam
-            break;
-
-            case 'n': // caso onde usa matriz aleatoria
-            case 'N':
-                cout << "Digite o numero de colunas: ";
-                cin >> tam[1];
-                cout << "Digite o numero de linhas: ";
-                cin >> tam[0];
-                cout << "Digite o numero de bombas: ";
-                cin >> bombas;
-
-                strcpy(nome_arquivo, "campo_minado.txt");
-                funcao_1(tam, bombas, nome_arquivo); // gera uma matriz de bombas e salva ela em um arquivo, tambem salva o tamanho da matriz no vetor tam
-            break;
-        }
-        
         vector<vector<int>> matriz_num;
         vector<vector<bool>> matriz_bombas;
         vector<vector<bool>> matriz_reveladas;
