@@ -108,44 +108,48 @@ int main()
 
         switch(opcao_matriz) { //DEBUG ambos casos de entrada precisao de validacao
             case 'P': // caso onde usa matriz pre-pronta
-            cout << "Informe o nome do arquivo que contem a matriz pre-pronta: ";
+                cout << "Informe o nome do arquivo que contem a matriz pre-pronta: ";
                 cin >> nome_arquivo;
                 lerCampo(v, nome_arquivo); // le a matriz de bombas no arquivo
-            break;
+                break;
 
             case 'N': // caso onde usa matriz aleatoria
-            srand(time(0));//quando executar o programa em momentos diferentes, ele tem sementes diferentes 
-            do
-            {
-            cout << "Digite o numero de colunas: ";
-            cin >> colunas;
-            cout << "Digite o numero de linhas: ";
-            cin >> linhas;
-            cout << "Digite o numero de bombas: ";
-            cin >> bombas;
-            if(!campoValido(colunas, linhas, bombas))
-            {
-                cout<<"Campo inválido! Tente novamente"<<endl;
-            }
-            }while(!campoValido(colunas, linhas, bombas));
+                srand(time(0));//quando executar o programa em momentos diferentes, ele tem sementes diferentes 
+                do
+                {
+                cout << "Digite o numero de colunas: ";
+                cin >> colunas;
+                cout << "Digite o numero de linhas: ";
+                cin >> linhas;
+                cout << "Digite o numero de bombas: ";
+                cin >> bombas;
+                if(!campoValido(colunas, linhas, bombas))
+                {
+                    cout<<"Campo inválido! Tente novamente"<<endl;
+                    cout << "Digite o numero de colunas: ";
+                    cin >> colunas;
+                    cout << "Digite o numero de linhas: ";
+                    cin >> linhas;
+                    cout << "Digite o numero de bombas: ";
+                    cin >> bombas;
+                }while(!campoValido(colunas, linhas, bombas));
             
-            v = vector<vector <char>>(linhas, vector<char>(colunas,'0'));
+                v = vector<vector <char>>(linhas, vector<char>(colunas,'0'));
 
-            bombasAleatorias(v,bombas,linhas,colunas);
-            salvarCampo(v);
-            break;
-        }
-    //teste:
-    for(int i = 0; i < v.size(); i++)
-    {
-    for(int j = 0; j < v[i].size(); j++)
-    {
-        cout << v[i][j] << " ";
-    }
-    cout << endl;
-    }
-}while(opcao_jogar == true);
-}
+                bombasAleatorias(v,bombas,linhas,colunas);
+                salvarCampo(v);
+                break;
+                }
+                //teste:
+                for(int i = 0; i < v.size(); i++){
+                    for(int j = 0; j < v[i].size(); j++){
+                        cout << v[i][j] << " ";
+                    }
+                    cout << endl;
+                    }
+                    
+                }while(opcao_jogar == true);
+        }}
 
 /*
 //imprime o campo minado - isabella
