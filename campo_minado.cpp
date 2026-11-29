@@ -48,6 +48,22 @@ int main() {
     bool opcao_jogar = false;
 
     do {
+        cout << "==============================================================" << endl;
+        cout << "|                  *** SEMESTRE MINADO ***                    |" << endl;
+        cout << "|         Sobreviva ao periodo sem cair nas provas!           |" << endl;
+        cout << "==============================================================" << endl << endl;
+        cout << "Bem-vindo(a) a vida universitaria!" << endl;
+        cout << "O semestre comecou e o calendario esta cheio de armadilhas." << endl;
+        cout << "Seu objetivo: abrir todas as semanas seguras do semestre sem pisar em nenhuma PROVA SURPRESA (as minas do jogo)." << endl;
+        cout << endl;
+        cout << "COMO JOGAR:" << endl;
+        cout << "- Os numeros mostram quantas provas estao escondidas ao redor." << endl;   
+        cout << "- Se abrir uma casa com PROVA (*), voce pega DP na hora!  " << endl;
+        cout << "- Use a bandeira (F) para marcar onde voce suspeita que tem prova e nao esquecer de estudar." << endl;
+        cout << endl;
+        cout << " Esta pronto(a)?" << endl;
+        cout << "Pressione ENTER para montar sua grade!" << endl;
+
         cout << "Digite \"P\" se voce deseja utilizar uma matriz pre-pronta ou digite \"N\" para gerar uma matriz aleatoria)" << endl;
         char opcao_matriz;
         cin >> opcao_matriz; //DEBUG precisa de validacao
