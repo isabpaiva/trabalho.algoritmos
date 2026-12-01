@@ -4,7 +4,6 @@
 #include <fstream>
 #include <cstring>
 
-
 using namespace std;
 
 //validar a existência do campo minado, ou seja, se o tamanho da matriz e a quantidade de bombas sao validos
@@ -19,6 +18,7 @@ bool campoValido(int colunas,int linhas, int bombas)
         return false;
     }
 }
+
 void salvarCampo(bool (&v)[50][50], int linhas, int colunas,const char nome_arquivo[])
 {
     ofstream arquivo(nome_arquivo);
@@ -41,8 +41,8 @@ void salvarCampo(bool (&v)[50][50], int linhas, int colunas,const char nome_arqu
     arquivo.close();
 }
 
-//distribuição aleatória das bombas, nesse caso para a matriz ser modificada na main, ela precisa ser passada para a função por referência
-
+/*distribuição aleatória das bombas, nesse caso para a matriz ser modificada na main, 
+ela precisa ser passada para a função por referência */
 void bombasAleatorias(int bombas, int linhas, int colunas)
 {
     //gerar número aleatório para a coluna e para linha que indicam a posição de cada bomba
@@ -61,9 +61,6 @@ void bombasAleatorias(int bombas, int linhas, int colunas)
     salvarCampo(matriz_bombas,linhas, colunas, "campo.txt");
    
 }
-
-
-
 
 int lerCampo(bool (&v)[50][50], const char nome_arquivo[], int &linhas, int &colunas)
 {
@@ -146,7 +143,7 @@ void imprimirIntroducao() {
     cout << endl;
 }
 
-//DEBUG precisa de validacao 
+//DEBUG precisa de verificacao com as demais funcoes 
 void imprimeOpcoes () {      
 
     cout << "> Digite sua opcao: ";
@@ -220,9 +217,13 @@ int main()
 
 
 
-        //DEBUG fazer funcao que coloca o numero de bombas proximas em cada posicao (faz isso depois pq é mais complexo, arruma as outras coisas primeiro)
 
-//DEBUG a partir daqui é o que eu tinha feito antes, ao decorrer do desenvolvimento das funcoes eu vou adicionando o resto das funcionalidades da main (pra poder ir testando sem as coisas incompletas que sao usadas no final atrapalharem)
+/*DEBUG fazer funcao que coloca o numero de bombas proximas em cada posicao 
+(faz isso depois pq é mais complexo, arruma as outras coisas primeiro)*/
+
+/*DEBUG a partir daqui é o que eu tinha feito antes, 
+ao decorrer do desenvolvimento das funcoes eu vou adicionando o resto das funcionalidades da main 
+(pra poder ir testando sem as coisas incompletas que sao usadas no final atrapalharem)*/
 
 /*
 //imprime o campo minado - isabella
