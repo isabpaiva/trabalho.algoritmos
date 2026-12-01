@@ -89,22 +89,40 @@ void lerCampo(bool (&v)[50][50], char nome_arquivo, int &linhas, int&colunas)
 //DEBUG - aqui estou usando bomba como B e bandeira como F, mas isso pode ser alterado depois
 void imprimirIntroducao() {
     cout << "===============================================================" << endl;
-    cout << "|                  *** SEMESTRE MINADO ***                    |" << endl;
-    cout << "|         Sobreviva ao periodo sem cair nas provas!           |" << endl;
-    cout << "===============================================================" << endl << endl;
+    cout << "|                   *** SEMESTRE MINADO ***                   |" << endl;
+    cout << "|          Sobreviva ao periodo sem cair nas provas!          |" << endl;
+    cout << "===============================================================" << endl;
+    cout << endl;
     cout << "Bem-vindo(a) a vida universitaria!" << endl;
     cout << "O semestre comecou e o calendario esta cheio de armadilhas." << endl;
-    cout << "Seu objetivo: abrir todas as semanas seguras do semestre sem pisar em nenhuma PROVA SURPRESA (as bombas do jogo)." << endl;
     cout << endl;
+    cout << "OBJETIVO:" << endl;
+    cout << "Abrir todas as casas seguras do semestre sem pisar em" << endl;
+    cout << "nenhuma PROVA SURPRESA (as bombas do jogo)." << endl;
+    cout << endl;
+    cout << "---------------------------------------------------------------" << endl;
     cout << "COMO JOGAR:" << endl;
-    cout << "- Os numeros mostram quantas provas estao escondidas ao redor." << endl;   
-    cout << "- Se abrir uma casa com PROVA (B), voce pega DP na hora!  " << endl;
-    cout << "- Use a bandeira (F) para marcar onde voce suspeita que tem prova e nao esquecer de estudar." << endl;
+    cout << "  - (.) casa fechada (pode ser aula normal ou prova surpresa)." << endl;
+    cout << "  - Os numeros indicam quantas provas estao escondidas ao redor." << endl;
+    cout << "  - Abriu uma PROVA (B)? Voce pega DP na hora e perde o jogo!" << endl;
+    cout << "  - Use BANDEIRA (F) para marcar lugares onde tem provas suspeitas" << endl;
+    cout << "    e voce nao esquecer de estudar." << endl;
+    cout << "---------------------------------------------------------------" << endl;
     cout << endl;
-    cout << " Esta pronto(a)?" << endl;
-    cout << "Vamos montar sua grade!" << endl;
+    cout << "Esta pronto(a)? Vamos montar sua grade!" << endl;
+    cout << endl;
 }
 
+//DEBUG precisa de validacao 
+void imprimeOpcoes () {      
+
+    cout << "> Digite sua opcao: ";
+    cout << "[R] Para revelar um dia (e torcer para nao ter prova)" << endl;
+    cout << "[B] Marcar possivel prova (bandeira)" << endl;
+    cout << "[S] Sair do jogo" << endl;
+    cin >> opc;
+
+}
 
 int main()
 {   
@@ -112,8 +130,12 @@ int main()
     bool opcao_jogar = false;
     imprimirIntroducao();
     
+    /*DEBUG - amigo acho que aqui ao inves de deseja utilizar uma grade eu colocaria um switch com as grades prontas 
+    de acordo com o nível de difuldade que conversamos e uma opção de gerar a própria grade, sabe? Acha que faz sentido? 
+    Prq a mim faz mais sentido do que pedir o nome do arquivo, prq o usuario n precisa saber, n? Só pra eu entender mesmo o role kkk */
+
     do { //loop de uso/reutilizacao do programa
-        cout << "Voce deseja utilizar uma matriz pre-pronta? (\"S\"/\"N\")" << endl;
+        cout << "Voce deseja utilizar uma grade (campo minado) pre-pronta? (\"S\"/\"N\")" << endl;
         char opcao_matriz;
         cin >> opcao_matriz;
 
@@ -123,7 +145,7 @@ int main()
 
         switch(opcao_matriz) { //DEBUG ambos casos de entrada precisao de validacao
             case 'S': // caso onde usa matriz pre-pronta
-                cout << "Informe o nome do arquivo que contem a matriz pre-pronta: ";
+                cout << "Informe o nome do arquivo que contem a grade (campo minado) pre-pronta: ";
                 cin >> nome_arquivo;
                 break;
 
@@ -131,17 +153,18 @@ int main()
                 int colunas, linhas, bombas;
 
                 do {
-                    cout << "Para gerar um campo minado aleatorio informe as propriedades desejadas: " << endl;
-                    cout << "Digite o numero de colunas: ";
-                    cin >> colunas;
-                    cout << "Digite o numero de linhas: ";
+                    cout << "Para gerar uma grade (campo minado) aleatorio informe as propriedades desejadas: " << endl;
+                    cout << "Quantas semanas de aula (linhas) tera seu semestre? " ";
                     cin >> linhas;
-                    cout << "Digite o numero de bombas: ";
+                    cout << "Quantos dias de aula por semana (colunas)? "
+                    cin >> colunas; 
+                    cout << "Quantas provas surpresa (bombas) o professor escondeu? ";
                     cin >> bombas;
 
                     if(!campoValido(colunas, linhas, bombas)) {
-                        cout << endl << "ERRO: esses valores sao invalidos, tente novamente" << endl << endl;
+                        cout << endl << "ERRO: Falha na matricula! Esse calendario academico e impossivel. Tente novamente." << endl << endl;
                     }
+
                 } while(!campoValido(colunas, linhas, bombas));
                 bombasAleatorias(bombas,linhas,colunas); 
                 nome_arquivo="campo.txt"
