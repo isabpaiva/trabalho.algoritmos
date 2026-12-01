@@ -65,19 +65,32 @@ void bombasAleatorias(int bombas, int linhas, int colunas)
 
 
 
-int lerCampo(bool (&v)[50][50],const char nome_arquivo[], int &linhas, int&colunas)
+int lerCampo(bool (&v)[50][50], const char nome_arquivo[], int &linhas, int &colunas)
 {
     ifstream arquivo(nome_arquivo);
-    if(!arquivo.is_open())
+
+    if (!arquivo.is_open())
     {
-    cout << "Erro ao abrir o arquivo!" << endl;
-    return -1;
+        cout << "Erro ao abrir o arquivo!" << endl;
+        return -1;
     }
-    arquivo>>linhas>>colunas;
-    bool valor;
-    for(int i=0; i<linhas; i++)
+
+    arquivo >> linhas >> colunas;
+
+    if (!arquivo || linhas <= 0 || colunas <= 0 ||
+        linhas > 50 || colunas > 50)
     {
-        for(int j=0; j<colunas;j++)
+        cout << "Dimensoes invalidas!" << endl;
+        arquivo.close();
+        return -1;
+    }
+
+    int valor;
+    int bombas = 0;
+
+    for (int i = 0; i < linhas; i++)
+    {
+        for (int j = 0; j < colunas; j++)
         {
             if (!(arquivo >> valor) || (valor != 0 && valor != 1))
             {
@@ -94,9 +107,16 @@ int lerCampo(bool (&v)[50][50],const char nome_arquivo[], int &linhas, int&colun
             }
         }
     }
-    return bombas;
+
     arquivo.close();
-    
+
+    if (!campoValido(colunas, linhas, bombas))
+    {
+        cout << "Campo invalido!" << endl;
+        return -1;
+    }
+
+    return bombas;
 }
 
 //DEBUG - aqui estou usando bomba como B e bandeira como F, mas isso pode ser alterado depois
@@ -165,7 +185,6 @@ int main()
             case 'S': // caso onde usa matriz pre-pronta
                 cout << "Informe o nome do arquivo que contem a grade (campo minado) pre-pronta: ";
                 cin >> nome_arquivo;
-                strcpy(nome_arquivo, "campo.txt");
                 break;
             case 'n':
             case 'N': // caso onde usa matriz aleatoria
@@ -191,7 +210,11 @@ int main()
                 cout<<"Opção inválida"<<endl;
                 return 0;
             }
-        lerCampo(matriz_bombas, nome_arquivo, linhas, colunas)  
+        lerCampo(matriz_bombas, nome_arquivo, linhas, colunas);
+        if (bombas == -1)
+        {
+            return 0;
+        } 
     } while(opcao_jogar == true);
 }
 
