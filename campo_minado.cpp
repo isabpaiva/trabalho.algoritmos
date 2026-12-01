@@ -1,9 +1,8 @@
 #include <iostream>
-#include <vector>
 #include <cstdlib>//rand() e srand()
 #include <ctime>
 #include <fstream>
-#include <string>
+
 
 using namespace std;
 
@@ -21,40 +20,40 @@ bool campoValido(int colunas,int linhas, int bombas)
 }
 
 //distribuição aleatória das bombas, nesse caso para a matriz ser modificada na main, ela precisa ser passada para a função por referência
-//DEBUG essa funcao nao deveria salvar na main por referencia, ao inves disso ela deveria salvar direto no arquivo (usando a funcao salvarCampo)
-//DEBUG opcional, usar matriz de bool para representar as posicoes das bombas
-void bombasAleatorias(vector<vector<char>>&v, int bombas, int linhas, int colunas)
+
+void bombasAleatorias(int bombas, int linhas, int colunas)
 {
-    //DEBUG essa funcao deveria criar a matriz de onde as bombas vao ser colocadas dentro dela, para entao preencher-la e então salvar num arquivo
     //gerar número aleatório para a coluna e para linha que indicam a posição de cada bomba
     int distribuidas = 0;
+    bool matriz_bombas[50][50]={};
     while(distribuidas<bombas)
     {
-        int linha = rand()%linhas;//0 até linhas-1
-        int coluna = rand()%colunas;//0 até colunas-1 
-        if(v[linha][coluna]=='0')
+        int posLinha = rand()%linhas;
+        int posColuna = rand()%colunas;
+        if(matriz_bombas[posLinha][posColuna]== false)
         {
-            v[linha][coluna] = 'P';
+            matriz_bombas[posLinha][posColuna] = true;
             distribuidas++;
         }
     }
-    //DEBUG chamar a funcao salvarCampo
+    salvarCampo(matriz_bombas,linhas, colunas, "campo.txt");
+   
 }
 
-void salvarCampo(const vector<vector<char>>& v)
+void salvarCampo(bool (&v)[50][50], int linhas, int colunas, char nome_arquivo)
 {
-    ofstream arquivo("campo.txt");
+    ofstream arquivo(nome_arquivo);
     if(!arquivo.is_open())
     {
     cout << "Erro ao abrir o arquivo!" << endl;
     return;
     }
-    arquivo << v.size() << " " << v[0].size() << endl;
+    arquivo << linhas << " " << colunas << endl;
     for(int i = 0; i < v.size(); i++)
     {
-        for(int j = 0; j < v[i].size(); j++)
+        for(int j = 0; j < v[i].size(); j+=2)
         {
-            arquivo << v[i][j] << " "; //DEBUG opcional, caso use matriz de bool, lembra de alterar a logica de impressao no arquivo
+            arquivo << v[i][j]<<" ";
         }
 
         arquivo << endl;
@@ -63,8 +62,8 @@ void salvarCampo(const vector<vector<char>>& v)
     arquivo.close();
 }
 
-//DEBUG mudar a logica pra salvar em uma matriz de bool e nao de char
-void lerCampo(vector<vector<char>>& v, string nome_arquivo)
+
+void lerCampo(bool (&v)[50][50], char nome_arquivo, int &linhas, int&colunas)
 {
     ifstream arquivo(nome_arquivo);
     if(!arquivo.is_open())
@@ -74,14 +73,13 @@ void lerCampo(vector<vector<char>>& v, string nome_arquivo)
     }
     int linhas, colunas;
     arquivo>>linhas>>colunas;
-    v = vector<vector<char>>(linhas, vector<char>(colunas, '0'));
-    char caractere;
-    for(int i=0; i<v.size(); i++)
+    bool valor;
+    for(int i=0; i<linhas; i++)
     {
-        for(int j=0; j<v[i].size();j++)
+        for(int j=0; j<colunas;j++)
         {
-        arquivo >> caractere; 
-        v[i][j]=caractere;
+        arquivo >> valor; 
+        v[i][j]=valor;
         }
     }
     arquivo.close();
@@ -113,27 +111,22 @@ int main()
     srand(time(0));//quando executar o programa em momentos diferentes, ele tem sementes diferentes 
     bool opcao_jogar = false;
     imprimirIntroducao();
-    //vector<vector <char>>v; //DEBUG ao inves de usar isso, usa a matriz "matriz_bombas" que está agora na main, pode so remover essa linha
-
+    
     do { //loop de uso/reutilizacao do programa
         cout << "Voce deseja utilizar uma matriz pre-pronta? (\"S\"/\"N\")" << endl;
         char opcao_matriz;
         cin >> opcao_matriz;
 
-        char nome_arquivo[100]; //string nome_arquivo; //DEBUG usa char ao inves de string, ja nao era pra usar vector, vamos dar uma manerada 
+        char nome_arquivo[100]; 
         int bombas = 0;
         int tam[2] = {0,0}; //tamanho das matrizes/campo minado
 
         switch(opcao_matriz) { //DEBUG ambos casos de entrada precisao de validacao
-            case 's':
             case 'S': // caso onde usa matriz pre-pronta
                 cout << "Informe o nome do arquivo que contem a matriz pre-pronta: ";
                 cin >> nome_arquivo;
-                //DEBUG chama a funcao 2 - funcao que recebe o vetor "tam" e a string "nome_arquivo" e retorna o tamanho do campo minado por referencia para "tam"
-                //lerCampo(v, nome_arquivo); // le a matriz de bombas no arquivo //DEBUG isso nao deveria ser feito nessa etapa do codigo, isso acontece dps, pode so remover essa linha
                 break;
 
-            case 'n':
             case 'N': // caso onde usa matriz aleatoria
                 int colunas, linhas, bombas;
 
@@ -150,13 +143,15 @@ int main()
                         cout << endl << "ERRO: esses valores sao invalidos, tente novamente" << endl << endl;
                     }
                 } while(!campoValido(colunas, linhas, bombas));
+                bombasAleatorias(bombas,linhas,colunas); 
+                nome_arquivo="campo.txt"
+                break;
 
-                tam[0] = colunas;
-                tam[1] = linhas;
-
-                bombasAleatorias(v,bombas,linhas,colunas); //DEBUG essa funcao nao precisa receber a matriz de bombas para criar ela, ja que o valor criado nao vai ser retornado por referencia, e sim salvo num arquivo
-                //salvarCampo(v); //DEBUG nao e mais necessario usar essa funcao na main, pode so remover essa linha
-            break;
+            default:
+                cout<<"Opção inválida"<<endl;
+                return 0;
+            }
+        lerCampo(campo, nome_arquivo, linhas, colunas)  
 
         }
         //DEBUG teste:
