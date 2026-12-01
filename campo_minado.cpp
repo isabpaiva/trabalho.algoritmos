@@ -114,6 +114,44 @@ int lerCampo(bool (&v)[50][50], const char nome_arquivo[], int &linhas, int &col
 
     return bombas;
 }
+void matrizNumeros(int matriz_num, int matriz_bombas, int linhas, int colunas)
+{
+    for(int i=0; i<linhas; i++)
+    {
+        for(int j=0; i<colunas;j++)
+        {
+            if(matriz_bombas[i][j]==1)
+            {
+                //[i-1][j-1] ok
+               if((i-1)>=0)
+               {
+                matriz_num[i-1][j]++;
+                matriz_num[i-1][j+1]++;
+
+                if((j-i)>=0)
+                {
+                    matriz_num[i-1][j-1]++;
+                }
+               }
+               if((j-1)>=0)
+               {
+                matriz_num[i][j-1]++;
+                matriz_num[i+1][j-1]++;
+               }
+               matriz_num[i][j+1]++;
+               matriz_num[i+1][j]++;
+               matriz_num[i+1][j+1]++;
+                //[i-1][j]ok
+                //[i-1][j+1]ok
+                //[i][j-1]ok
+                //[i+1][j-1]ok
+                //[i][j+1]ok
+                //[i+1][j]ok
+                //[i+1][j+1]ok
+            }
+        }
+    }
+}
 
 //DEBUG - aqui estou usando bomba como B e bandeira como F, mas isso pode ser alterado depois
 void imprimirIntroducao() {
@@ -242,6 +280,7 @@ int main()
         
         
     } while(opcao_jogar == true);
+
 }
 
 
