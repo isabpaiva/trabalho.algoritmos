@@ -7,7 +7,7 @@
 
 using namespace std;
 
-//validar a existência do campo dinâmico
+//validar a existência do campo minado, ou seja, se o tamanho da matriz e a quantidade de bombas sao validos
 bool campoValido(int colunas,int linhas, int bombas)
 {
     if(colunas>0 && linhas>0 && bombas<linhas*colunas && bombas>0 && colunas<=50 && linhas<=50)
@@ -88,6 +88,7 @@ void lerCampo(vector<vector<char>>& v, string nome_arquivo)
     
 }
 
+//DEBUG - aqui estou usando bomba como B e bandeira como F, mas isso pode ser alterado depois
 void imprimirIntroducao() {
     cout << "===============================================================" << endl;
     cout << "|                  *** SEMESTRE MINADO ***                    |" << endl;
@@ -95,11 +96,11 @@ void imprimirIntroducao() {
     cout << "===============================================================" << endl << endl;
     cout << "Bem-vindo(a) a vida universitaria!" << endl;
     cout << "O semestre comecou e o calendario esta cheio de armadilhas." << endl;
-    cout << "Seu objetivo: abrir todas as semanas seguras do semestre sem pisar em nenhuma PROVA SURPRESA (as minas do jogo)." << endl;
+    cout << "Seu objetivo: abrir todas as semanas seguras do semestre sem pisar em nenhuma PROVA SURPRESA (as bombas do jogo)." << endl;
     cout << endl;
     cout << "COMO JOGAR:" << endl;
     cout << "- Os numeros mostram quantas provas estao escondidas ao redor." << endl;   
-    cout << "- Se abrir uma casa com PROVA (*), voce pega DP na hora!  " << endl;
+    cout << "- Se abrir uma casa com PROVA (B), voce pega DP na hora!  " << endl;
     cout << "- Use a bandeira (F) para marcar onde voce suspeita que tem prova e nao esquecer de estudar." << endl;
     cout << endl;
     cout << " Esta pronto(a)?" << endl;
@@ -202,10 +203,6 @@ int main()
 
 
 //DEBUG a partir daqui é o que eu tinha feito antes, ao decorrer do desenvolvimento das funcoes eu vou adicionando o resto das funcionalidades da main (pra poder ir testando sem as coisas incompletas que sao usadas no final atrapalharem)
-
-
-
-
 
 /*
 //imprime o campo minado - isabella
