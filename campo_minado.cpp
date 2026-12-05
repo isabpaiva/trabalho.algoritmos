@@ -42,7 +42,7 @@ void salvarCampo(bool (&v)[50][50], int linhas, int colunas,const char nome_arqu
     arquivo.close();
 }
 
-/*distribuição aleatória das bombas*/
+//distribuição aleatória das bombas
 void bombasAleatorias(int bombas, int linhas, int colunas)
 {
     //gerar número aleatório para a coluna e para linha que indicam a posição de cada bomba
@@ -216,27 +216,22 @@ void imprimeResultado(bool ganhou) {
     cout << endl;
 }
 
-//DEBUG precisa ajustas parametros com as demais funcoes
-void imprimeCampo(int linhas, int colunas, bool bombasAleatorias [50][50], bool matrizBandeiras[50][50], 
-    bool matrizReveladas[50][50], int matrizNumeros [50][50]) {
+//DEBUG precisa de ajustes
+void imprimeCampo(int linhas, int colunas, bool matriz_bombas[50][50], bool matriz_bandeiras[50][50], bool matriz_reveladas[50][50], int matriz_num[50][50]) {
+    cout << endl;
     
-    cout << endl; 
-    
-    // Colunas
     cout << "    ";
     for (int j = 0; j < colunas; j++) {
         cout << setw(2) << j << " ";
     }
     cout << endl;
 
-    // Divisao
     cout << "   +";
     for (int j = 0; j < colunas; j++) {
         cout << "---";
     }
     cout << endl;
 
-    // Linhas do tabuleiro
     for (int i = 0; i < linhas; i++) {
         cout << setw(2) << i << " |";
 
@@ -333,8 +328,7 @@ int main()
             continue;
         }
 
-        imprimeCampo(matriz_bombas, linhas, colunas); //DEBUG
-        
+        imprimeCampo(linhas, colunas, matriz_bombas, matriz_bandeiras, matriz_reveladas, matriz_num); //DEBUG
         
     } while(opcao_jogar == true);
 
@@ -402,7 +396,7 @@ int main() {
             funcao_5(tam, matriz_bombas, matriz_bandeiras, matriz_reveladas, matriz_num); //imprime o campo minado para o usuario
             
             cout << "Digite \"R\" para revelar uma posicao" << endl;
-            cout << "Digite \"B\" para posicionar uma bandeira" << endl;
+            cout << "Digite \"F\" para posicionar uma bandeira" << endl;
             cout << "Digite \"S\" para sair do programa" << endl;
             
             char opc;
@@ -412,8 +406,8 @@ int main() {
             switch(opc) {
                 case 'r': // caso de revelar uma posicao ou colocar uma bandeira
                 case 'R':
-                case 'b':
-                case 'B':
+                case 'f':
+                case 'F':
                     cout << "Digite qual a coluna da posicao desejada: ";
                     cin >> pos[1];
                     cout << "Digite qual a linha da posicao desejada: ";
