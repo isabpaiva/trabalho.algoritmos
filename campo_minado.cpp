@@ -184,12 +184,34 @@ void imprimirIntroducao() {
 //DEBUG precisa de verificacao com as demais funcoes 
 void imprimeOpcoes () {      
 
-    cout << "> Digite sua opcao: ";
+    cout << "> Digite sua opcao: "; << endl;
     cout << "[R] Para revelar um dia (e torcer para nao ter prova)" << endl;
     cout << "[B] Marcar possivel prova (bandeira)" << endl;
     cout << "[S] Sair do jogo" << endl;
     //cin >> opc; DEBUG passar pra main ou retornar a variavel opc
 
+}
+
+void imprimirResultado(bool ganhou) {
+    cout << endl;
+    if (ganhou) {
+        cout << "===============================================================" << endl;
+        cout << "|                  *** FERIAS MERECIDAS! ***                  |" << endl;
+        cout << "===============================================================" << endl;
+        cout << "Parabens! Voce desviou de todas as provas surpresa" << endl;
+        cout << "e fechou o semestre com sucesso." << endl;
+        cout << endl;
+        cout << "STATUS: APROVADO(A)! Pode fechar o terminal e ir descansar." << endl;
+    } else {
+        cout << "===============================================================" << endl;
+        cout << "|                   X  PROVA SURPRESA!  X                     |" << endl;
+        cout << "===============================================================" << endl;
+        cout << "Voce abriu o dia errado e deu de cara com uma prova de" << endl;
+        cout << "Algoritmos sem ter estudado nada." << endl;
+        cout << endl;
+        cout << "STATUS: REPROVADO(A)! Nos vemos no proximo semestre." << endl;
+    }
+    cout << endl;
 }
 
 //DEBUG funcao para debug
