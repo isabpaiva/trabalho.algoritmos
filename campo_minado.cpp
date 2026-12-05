@@ -127,8 +127,10 @@ void matrizNumeros(int** (&matriz_num), bool** (&matriz_bombas), int linhas, int
                 if((i-1)>=0)
                 {
                     matriz_num[i-1][j]++;
-                    matriz_num[i-1][j+1]++;
-
+                    if((j+1)<=50)
+                    {
+                     matriz_num[i-1][j+1]++;  
+                    }
                     if((j-1)>=0)
                     {
                         matriz_num[i-1][j-1]++;
@@ -137,20 +139,34 @@ void matrizNumeros(int** (&matriz_num), bool** (&matriz_bombas), int linhas, int
                 if((j-1)>=0)
                 {
                     matriz_num[i][j-1]++;
-                    matriz_num[i+1][j-1]++;
+                    if((i+1)<=50)
+                    {
+                     matriz_num[i+1][j-1]++;   
+                    }
+                
                 }
-                matriz_num[i][j+1]++;
-                matriz_num[i+1][j]++;
-                matriz_num[i+1][j+1]++;
+                if((j+1)<=50)
+                {
+                   matriz_num[i][j+1]++; 
+                }
+                if((i+1)<=50)
+                {
+                  matriz_num[i+1][j]++;
+                    if((j+i)<=50)
+                    {
+                     matriz_num[i+1][j+1]++;    
+                    }
+                }
+               
                 
                 //[i-1][j-1] ok
                 //[i-1][j]ok
-                //[i-1][j+1] nao ok
+                //[i-1][j+1] ok
                 //[i][j-1]ok
-                //[i][j+1] nao ok
-                //[i+1][j-1] nao ok
-                //[i+1][j] nao ok
-                //[i+1][j+1] nao ok
+                //[i][j+1] ok
+                //[i+1][j-1]  ok
+                //[i+1][j]  ok
+                //[i+1][j+1]  ok
             }
         }
     }
