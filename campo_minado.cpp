@@ -182,12 +182,14 @@ void imprimeIntroducao() {
 }
 
 char imprimeOpcoes () {      
+    char opc;
     cout << endl;
     cout << "[R] Para revelar um dia (e torcer para nao ter prova)" << endl;
     cout << "[B] Marcar possivel prova (bandeira)" << endl;
     cout << "[S] Sair do jogo" << endl;
     cout << "> Digite sua opcao: ";
     cin >> opc;
+    return opc;
 }
 
 void imprimeResultado(bool ganhou) {
