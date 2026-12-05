@@ -114,6 +114,7 @@ int lerCampo(bool (&v)[50][50], const char nome_arquivo[], int &linhas, int &col
 
     return bombas;
 }
+
 void matrizNumeros(int** (&matriz_num), bool** (&matriz_bombas), int linhas, int colunas)
 {
     for(int i=0; i<linhas; i++)
@@ -211,7 +212,6 @@ void imprimeResultado(bool ganhou) {
     cout << endl;
 }
 
-//DEBUG funcao para debug
 void imprimeMatriz(bool (&m)[50][50], int linhas, int  colunas) {
     for(int i=0; i<linhas; i++) {
         for(int j=0; j<colunas; j++) {
