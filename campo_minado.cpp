@@ -22,6 +22,7 @@ bool campoValido(int colunas,int linhas, int bombas)
 
 void salvarCampo(bool (&v)[50][50], int linhas, int colunas,const char nome_arquivo[])
 {
+    // DEBUG - tutu, isa aqui. testei e deu duplicidade de impressao com a main nesse erro aqui embaixo
     ofstream arquivo(nome_arquivo);
     if(!arquivo.is_open())
     {
@@ -253,7 +254,7 @@ void imprimeCampo(int linhas, int colunas, bool matriz_bombas[50][50], bool matr
     }
 
     cout << endl;
-    cout << "Provas marcadas: " << marcadas << "/" << bombas << endl;
+    cout << "Provas: " << marcadas << " sinalizadas // " << bombas << " surpresas previstas. " endl;
     cout << endl;
 
     cout << "    ";
@@ -301,41 +302,64 @@ int main()
     bool matriz_bombas[50][50]={};
     bool matriz_reveladas[50][50]={};
     bool matriz_bandeiras[50][50]={};
-    
-    /*DEBUG - amigo acho que aqui ao inves de deseja utilizar uma grade eu colocaria um switch com as grades prontas 
-    de acordo com o nível de difuldade que conversamos e uma opção de gerar a própria grade, sabe? Acha que faz sentido? 
-    Prq a mim faz mais sentido do que pedir o nome do arquivo, prq o usuario n precisa saber, n? Só pra eu entender mesmo o role kkk */
-    
-    /*DEBUG - a gente pode fazer isso mesmo, ai ficaria basicamente assim: 
-    depois de o usuario ter selecionado que quer um campo pre-pronto o programa pergunte se ele quer
-    um campo facil/medio/dificil, e ai ele so tem que digitar "facil" ou "F" ou algo do tipo, e ai o programa interpreta esse input e passa
-    o nome do arquivo pra funcao de ler arquivo que corresponde a dificuldade escolhida
-    */
-    
+        
     imprimeIntroducao();
 
     do { //loop de uso/reutilizacao do programa
         opcao_jogar = false;
-        cout << "Voce deseja utilizar uma grade (campo minado) pre-pronta? (\"S\"/\"N\")" << endl;
-        char opcao_matriz;
-        cin >> opcao_matriz;
+        cout << "Voce deseja utilizar uma grade pre-pronta?" << endl;
+        cout << "[S] Sim (escolher dificuldade)" << endl;
+        cout << "[N] Nao (montar grade personalizada)" << endl;
+        cout << "> Digite sua opcao: ";
+        cin << opcao_matriz;
 
-        switch(opcao_matriz) { //DEBUG ambos casos de entrada precisao de validacao
+        //DEBUG validacao
+        switch(opcao_matriz) {
             case 's':
-            case 'S': // caso onde usa matriz pre-pronta
-                //DEBUG - mudar para ao inves de escolher diretamente o nome do arquivo desejado, o usuario apenas diga a dificuldade desejada
-                cout << "Informe o nome do arquivo que contem a grade (campo minado) pre-pronta: ";
-                cin >> nome_arquivo;
+            case 'S':
+                {
+                char dif;
+                cout << endl;
+                cout << "Escolha a dificuldade do seu semestre:" << endl;
+                cout << "[F] Facil || Grade YxY e Z provas" << endl;
+                cout << "[M] Medio || Grade YxY e Z provas" << endl;
+                cout << "[D] Dificil || Grade YxY e Z provas" << endl;
+                cout << "> Digite sua opcao: ";
+                cin >> dif;
+
+                while (dif != 'f' && dif != 'F' &&
+                    dif != 'm' && dif != 'M' &&
+                    dif != 'd' && dif != 'D') {
+                    cout << "Dificuldade invalida! Digite F, M ou D: ";
+                    cin >> dif;
+                }
+
+                switch (dif) {
+                    case 'f':
+                    case 'F':
+                        //debug linkar arquivo;
+                        break;
+                    case 'm':
+                    case 'M':
+                        //debug linkar arquivo;
+                        break;
+                    case 'd':
+                    case 'D':
+                        //debug linkar arquivo;
+                        break;
+                }
                 break;
+            }
+
             case 'n':
-            case 'N': // caso onde usa matriz aleatoria
+            case 'N':
                 do {
                     cout << "Para gerar uma grade (campo minado) aleatorio informe as propriedades desejadas: " << endl;
-                    cout << "Quantas semanas de aula (linhas) tera seu semestre? ";
+                    cout << "> Quantas semanas de aula (linhas) tera seu semestre? ";
                     cin >> linhas;
-                    cout << "Quantos dias de aula por semana (colunas)? "; //DEBUG sendo dias de aula por semana vai dar pra ter mais de 7 aulas por dia considerando 50 como valor maximo kkkkkk, mas pode deixar assim nao precisa fazer muito sentido nao
+                    cout << "> Quantos dias de aula por semana (colunas)? "; //DEBUG sendo dias de aula por semana vai dar pra ter mais de 7 aulas por dia considerando 50 como valor maximo kkkkkk, mas pode deixar assim nao precisa fazer muito sentido nao
                     cin >> colunas; 
-                    cout << "Quantas provas surpresa (bombas) o professor escondeu? ";
+                    cout << "> Quantas provas surpresa (bombas) o professor escondeu? ";
                     cin >> bombas;
 
                     if(!campoValido(colunas, linhas, bombas)) {
@@ -359,7 +383,7 @@ int main()
         if (bombas == -1)
         {
             //return 0; //DEBUG - isso finaliza o programa ao inves de pedir uma matriz nova
-            cout << endl << "ERRO: ocorreu algum erro na leitura/criacao da grade (campo minado)" << endl;
+            cout << endl << "ERRO: ocorreu algum erro na leitura/criacao da grade (campo minado)." << endl;
             opcao_jogar = true;
             continue;
         }
