@@ -169,7 +169,6 @@ void imprimeIntroducao() {
     cout << "Abrir todas as casas seguras do semestre sem pisar em" << endl;
     cout << "nenhuma PROVA SURPRESA (as bombas do jogo)." << endl;
     cout << endl;
-    cout << "---------------------------------------------------------------" << endl;
     cout << "COMO JOGAR:" << endl;
     cout << "  - [.] casa fechada (pode ser aula normal ou prova surpresa)." << endl;
     cout << "  - [0] dia tranquilo! Nenhuma prova ao redor." << endl;
@@ -177,7 +176,6 @@ void imprimeIntroducao() {
     cout << "  - [F] BANDEIRA para marcar onde ha suspeita de prova" << endl;
     cout << "    e voce nao esquecer de estudar." << endl;
     cout << "  - [B] PROVA SURPRESA! Voce reprova na hora e perde o jogo." << endl;
-    cout << "---------------------------------------------------------------" << endl;
     cout << endl;
     cout << "Esta pronto(a)? Vamos montar sua grade!" << endl;
     cout << endl;
@@ -329,6 +327,7 @@ int main()
         }
 
         imprimeCampo(linhas, colunas, matriz_bombas, matriz_bandeiras, matriz_reveladas, matriz_num); //DEBUG
+        imprimeOpcoes;
         
     } while(opcao_jogar == true);
 
