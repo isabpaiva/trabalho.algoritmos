@@ -3,6 +3,7 @@
 #include <ctime>
 #include <fstream>
 #include <cstring>
+#include <iomanip>
 
 using namespace std;
 
@@ -170,11 +171,12 @@ void imprimeIntroducao() {
     cout << endl;
     cout << "---------------------------------------------------------------" << endl;
     cout << "COMO JOGAR:" << endl;
-    cout << "  - (.) casa fechada (pode ser aula normal ou prova surpresa)." << endl;
-    cout << "  - Os numeros indicam quantas provas estao escondidas ao redor." << endl;
-    cout << "  - Abriu uma PROVA (B)? Voce pega DP na hora e perde o jogo!" << endl;
-    cout << "  - Use BANDEIRA (F) para marcar lugares onde tem provas suspeitas" << endl;
+    cout << "  - [.] casa fechada (pode ser aula normal ou prova surpresa)." << endl;
+    cout << "  - [0] dia tranquilo! Nenhuma prova ao redor." << endl;
+    cout << "  - [1 a 8] indica quantas provas estao escondidas ao redor." << endl;
+    cout << "  - [F] BANDEIRA para marcar onde ha suspeita de prova" << endl;
     cout << "    e voce nao esquecer de estudar." << endl;
+    cout << "  - [B] PROVA SURPRESA! Voce reprova na hora e perde o jogo." << endl;
     cout << "---------------------------------------------------------------" << endl;
     cout << endl;
     cout << "Esta pronto(a)? Vamos montar sua grade!" << endl;
@@ -185,7 +187,7 @@ char imprimeOpcoes () {
     char opc;
     cout << endl;
     cout << "[R] Para revelar um dia (e torcer para nao ter prova)" << endl;
-    cout << "[B] Marcar possivel prova (bandeira)" << endl;
+    cout << "[F] Marcar possivel prova (bandeira)" << endl;
     cout << "[S] Sair do jogo" << endl;
     cout << "> Digite sua opcao: ";
     cin >> opc;
@@ -199,7 +201,7 @@ void imprimeResultado(bool ganhou) {
         cout << "|                  *** FERIAS MERECIDAS! ***                  |" << endl;
         cout << "===============================================================" << endl;
         cout << "Parabens! Voce desviou de todas as provas surpresa" << endl;
-        cout << "e fechou o semestre com sucesso." << endl;
+        cout << "e finalizou o semestre com sucesso." << endl;
         cout << endl;
         cout << "STATUS: APROVADO(A)! Pode fechar o terminal e ir descansar." << endl;
     } else {
@@ -209,18 +211,51 @@ void imprimeResultado(bool ganhou) {
         cout << "Voce abriu o dia errado e deu de cara com uma prova de" << endl;
         cout << "Algoritmos sem ter estudado nada." << endl;
         cout << endl;
-        cout << "STATUS: REPROVADO(A)! Nos vemos no proximo semestre." << endl;
+        cout << "STATUS: REPROVADO(A)! Encontro marcado com o Lugao no proximo semestre." << endl;
     }
     cout << endl;
 }
 
-void imprimeMatriz(bool (&m)[50][50], int linhas, int  colunas) {
-    for(int i=0; i<linhas; i++) {
-        for(int j=0; j<colunas; j++) {
-            cout << m[i][j] << " ";
+//DEBUG precisa ajustas parametros com as demais funcoes
+void imprimeCampo(int linhas, int colunas, bool bombasAleatorias [50][50], bool matrizBandeiras[50][50], 
+    bool matrizReveladas[50][50], int matrizNumeros [50][50]) {
+    
+    cout << endl; 
+    
+    // Colunas
+    cout << "    ";
+    for (int j = 0; j < colunas; j++) {
+        cout << setw(2) << j << " ";
+    }
+    cout << endl;
+
+    // Divisao
+    cout << "   +";
+    for (int j = 0; j < colunas; j++) {
+        cout << "---";
+    }
+    cout << endl;
+
+    // Linhas do tabuleiro
+    for (int i = 0; i < linhas; i++) {
+        cout << setw(2) << i << " |";
+
+        for (int j = 0; j < colunas; j++) {
+            if (matriz_reveladas[i][j]) {
+                if (matriz_bombas[i][j]) {
+                    cout << " B ";
+                } else {
+                    cout << " " << matriz_num[i][j] << " ";
+                }
+            } else if (matriz_bandeiras[i][j]) {
+                cout << " F ";
+            } else {
+                cout << " . ";
+            }
         }
         cout << endl;
     }
+    cout << endl;
 }
 
 int main()
@@ -298,7 +333,7 @@ int main()
             continue;
         }
 
-        imprimeMatriz(matriz_bombas, linhas, colunas); //DEBUG
+        imprimeCampo(matriz_bombas, linhas, colunas); //DEBUG
         
         
     } while(opcao_jogar == true);
