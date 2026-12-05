@@ -169,19 +169,21 @@ void imprimeIntroducao() {
     cout << "Abrir todas as casas seguras do semestre sem pisar em" << endl;
     cout << "nenhuma PROVA SURPRESA (as bombas do jogo)." << endl;
     cout << endl;
-    cout << "COMO JOGAR:" << endl;
-    cout << "  - [.] casa fechada (pode ser aula normal ou prova surpresa)." << endl;
-    cout << "  - [0] dia tranquilo! Nenhuma prova ao redor." << endl;
-    cout << "  - [1 a 8] indica quantas provas estao escondidas ao redor." << endl;
-    cout << "  - [F] BANDEIRA para marcar onde ha suspeita de prova" << endl;
-    cout << "    e voce nao esquecer de estudar." << endl;
+    cout << "COMO JOGAR?" << endl;
+    cout << "A cada jogada você vai indicar uma"
+    cout << endl;
+    cout << "LEGENDA DO TABULEIRO:" << endl;
+    cout << "  - [.] Casa fechada (pode ser aula normal ou prova surpresa)." << endl;
+    cout << "  - [0] Dia tranquilo! Nenhuma prova ao redor." << endl;
+    cout << "  - [1 a 8] Indica quantas provas estao escondidas ao redor." << endl;
+    cout << "  - [F] BANDEIRA para voce marcar onde ha suspeita de prova e nao esquecer de estudar." << endl;
     cout << "  - [B] PROVA SURPRESA! Voce reprova na hora e perde o jogo." << endl;
     cout << endl;
     cout << "Esta pronto(a)? Vamos montar sua grade!" << endl;
     cout << endl;
 }
 
-char imprimeOpcoes () {      
+char imprimeOpcoes() {
     char opc;
     cout << endl;
     cout << "[R] Para revelar um dia (e torcer para nao ter prova)" << endl;
@@ -189,6 +191,14 @@ char imprimeOpcoes () {
     cout << "[S] Sair do jogo" << endl;
     cout << "> Digite sua opcao: ";
     cin >> opc;
+
+    while (opc != 'r' && opc != 'R' &&
+           opc != 'f' && opc != 'F' &&
+           opc != 's' && opc != 'S') {
+        cout << "Opcao invalida! Digite R, F ou S: ";
+        cin >> opc;
+    }
+
     return opc;
 }
 
@@ -204,7 +214,7 @@ void imprimeResultado(bool ganhou) {
         cout << "STATUS: APROVADO(A)! Pode fechar o terminal e ir descansar." << endl;
     } else {
         cout << "===============================================================" << endl;
-        cout << "|                   X  PROVA SURPRESA!  X                     |" << endl;
+        cout << "|                XXX  PROVA SURPRESA!  XXX                     |" << endl;
         cout << "===============================================================" << endl;
         cout << "Voce abriu o dia errado e deu de cara com uma prova de" << endl;
         cout << "Algoritmos sem ter estudado nada." << endl;
@@ -217,7 +227,19 @@ void imprimeResultado(bool ganhou) {
 //DEBUG precisa de ajustes
 void imprimeCampo(int linhas, int colunas, bool matriz_bombas[50][50], bool matriz_bandeiras[50][50], bool matriz_reveladas[50][50], int matriz_num[50][50]) {
     cout << endl;
-    
+    int marcadas = 0;
+    for (int i = 0; i < linhas; i++) {
+        for (int j = 0; j < colunas; j++) {
+            if (matriz_bandeiras[i][j]) {
+                marcadas++;
+            }
+        }
+    }
+
+    cout << endl;
+    cout << "Provas marcadas: " << marcadas << "/" << bombas << endl;
+    cout << endl;
+
     cout << "    ";
     for (int j = 0; j < colunas; j++) {
         cout << setw(2) << j << " ";
@@ -339,22 +361,11 @@ int main()
 
 /*DEBUG a partir daqui é o que eu tinha feito antes, 
 ao decorrer do desenvolvimento das funcoes eu vou adicionando o resto das funcionalidades da main 
-(pra poder ir testando sem as coisas incompletas que sao usadas no final atrapalharem)*/
+(pra poder ir testando sem as coisas incompletas que sao usadas no final atrapalharem)
 
-/*
-//imprime o campo minado - isabella
-void funcao_5(int tam[2], vector<vector<bool>> matriz_bombas, vector<vector<bool>> matriz_bandeiras, vector<vector<bool>> matriz_reveladas, vector<vector<int>> matriz_num) {
-    return;
-}
-
-//revela a posicao - laura
+revela a posicao - laura 
 int funcao_6(int tam[2], int pos[2], vector<vector<bool>> matriz_bombas, vector<vector<bool>> matriz_reveladas, vector<vector<int>> matriz_num) {
     return 0;
-}
-
-//imprime mensagem de vitoria/derrota - isabella
-void funcao_7(bool ganhou) {
-    return;
 }
 
 //posiciona/remove uma bandeira - laura
