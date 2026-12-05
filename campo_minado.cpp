@@ -154,8 +154,7 @@ void matrizNumeros(int** (&matriz_num), bool** (&matriz_bombas), int linhas, int
     }
 }
 
-//DEBUG - aqui estou usando bomba como B e bandeira como F, mas isso pode ser alterado depois
-void imprimirIntroducao() {
+void imprimeIntroducao() {
     cout << "===============================================================" << endl;
     cout << "|                   *** SEMESTRE MINADO ***                   |" << endl;
     cout << "|          Sobreviva ao periodo sem cair nas provas!          |" << endl;
@@ -181,18 +180,16 @@ void imprimirIntroducao() {
     cout << endl;
 }
 
-//DEBUG precisa de verificacao com as demais funcoes 
-void imprimeOpcoes () {      
-
-    cout << "> Digite sua opcao: "; << endl;
+char imprimeOpcoes () {      
+    cout << endl;
     cout << "[R] Para revelar um dia (e torcer para nao ter prova)" << endl;
     cout << "[B] Marcar possivel prova (bandeira)" << endl;
     cout << "[S] Sair do jogo" << endl;
-    //cin >> opc; DEBUG passar pra main ou retornar a variavel opc
-
+    cout << "> Digite sua opcao: ";
+    cin >> opc;
 }
 
-void imprimirResultado(bool ganhou) {
+void imprimeResultado(bool ganhou) {
     cout << endl;
     if (ganhou) {
         cout << "===============================================================" << endl;
@@ -247,7 +244,7 @@ int main()
     o nome do arquivo pra funcao de ler arquivo que corresponde a dificuldade escolhida
     */
     
-    imprimirIntroducao();
+    imprimeIntroducao();
 
     do { //loop de uso/reutilizacao do programa
         opcao_jogar = false;
@@ -305,8 +302,6 @@ int main()
     } while(opcao_jogar == true);
 
 }
-
-
 
 
 /*DEBUG fazer funcao que coloca o numero de bombas proximas em cada posicao 
