@@ -187,7 +187,7 @@ void imprimeIntroducao() {
     cout << "nenhuma PROVA SURPRESA (as bombas do jogo)." << endl;
     cout << endl;
     cout << "COMO JOGAR?" << endl;
-    cout << "A cada jogada você vai indicar uma"
+    cout << "A cada jogada você vai indicar uma";
     cout << endl;
     cout << "LEGENDA DO TABULEIRO:" << endl;
     cout << "  - [.] Casa fechada (pode ser aula normal ou prova surpresa)." << endl;
@@ -254,7 +254,7 @@ void imprimeCampo(int linhas, int colunas, bool matriz_bombas[50][50], bool matr
     }
 
     cout << endl;
-    cout << "Provas: " << marcadas << " sinalizadas // " << bombas << " surpresas previstas. " endl;
+    cout << "Provas: " << marcadas << " sinalizadas // " << bombas << " surpresas previstas. " << endl;
     cout << endl;
 
     cout << "    ";
@@ -311,7 +311,7 @@ int main()
         cout << "[S] Sim (escolher dificuldade)" << endl;
         cout << "[N] Nao (montar grade personalizada)" << endl;
         cout << "> Digite sua opcao: ";
-        cin << opcao_matriz;
+        cin >> opcao_matriz;
 
         //DEBUG validacao
         switch(opcao_matriz) {
