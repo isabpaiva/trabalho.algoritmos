@@ -73,7 +73,7 @@ int lerCampo(bool (&v)[50][50], const char nome_arquivo[], int &linhas, int &col
 
     if (!arquivo.is_open())
     {
-        cout << "Erro ao abrir o arquivo!" << endl;
+        cout << "[ERRO] Nao foi possivel abrir o arquivo da grade." << endl;
         return -1;
     }
 
@@ -96,7 +96,7 @@ int lerCampo(bool (&v)[50][50], const char nome_arquivo[], int &linhas, int &col
         {
             if (!(arquivo >> valor) || (valor != 0 && valor != 1))
             {
-                cout << "[ERRO] Nao foi possivel salvar a grade no arquivo." << endl;
+                cout << "[ERRO] O arquivo tem valores invalidos no campo." << endl;
                 arquivo.close();
                 return -1;
             }
@@ -314,7 +314,7 @@ void imprimeResultado(bool ganhou, bool desistiu)
     cout << endl;
 }
 
-// Imprime o campo minado atual | DEBUG ISA - Precisa de ajustes
+// Imprime o campo minado atual
 void imprimeCampo(int linhas, int colunas, int bombas, bool matriz_bombas[50][50], bool matriz_bandeiras[50][50], bool matriz_reveladas[50][50], int matriz_num[50][50])
 {
     int marcadas = 0;
@@ -399,6 +399,7 @@ int main()
     do
     { 
         opcao_jogar = false;
+        cout << endl;
         cout << "Voce deseja utilizar uma grade pre-pronta?" << endl;
         cout << " [S] Sim (escolher dificuldade)" << endl;
         cout << " [N] Nao (montar grade personalizada)" << endl;
@@ -533,7 +534,7 @@ int main()
             // valida antes de acessar as matrizes
             if (pos[0] < 0 || pos[0] >= linhas || pos[1] < 0 || pos[1] >= colunas)
             {
-                cout << "[AVISO] Esse dia esta com bandeira. Tire a bandeira antes de revelar." << endl;   // ISA - amiga só padronizei o cout, ta?
+                cout << "[AVISO] Posicao invalida (fora da grade)! Tente novamente. " << endl; // ISA - amiga só padronizei o cout, ta?
                 continue;
             }
 
@@ -541,10 +542,12 @@ int main()
             {
                 if (matriz_bandeiras[pos[0]][pos[1]])
                 {
-                    cout << "[AVISO] Posicao invalida (fora da grade)! Digite um numero valido: " << endl;         // ISA - amiga só padronizei o coout, ta?
-                }
-                else
-                {
+                    cout << "[AVISO] Esse dia esta com bandeira. Tire a bandeira antes de revelar." << endl;   // ISA - amiga só padronizei o cout, ta?
+
+                } else if (matriz_reveladas[pos[0]][pos[1]]) {
+                    cout << "[AVISO] Esse dia ja foi revelado. Escolha outro." << endl;
+
+                } else {
                     int novas = revelarPosicao(tam, pos, matriz_bombas, matriz_reveladas, matriz_num);
                     if (novas == -1)
                         perdeu = true;
