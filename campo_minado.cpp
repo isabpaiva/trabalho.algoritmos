@@ -7,7 +7,9 @@
 
 using namespace std;
 
-// validar a existência do campo minado, ou seja, se o tamanho da matriz e a quantidade de bombas sao validos
+// FUNÇÕES INDISPENSÁVEIS PARA A FUNCIONALIDADE DO JOGO
+
+// Valida a existência do campo minado, ou seja, se o tamanho da matriz e a quantidade de bombas sao validos
 bool campoValido(int colunas, int linhas, int bombas)
 {
     if (colunas > 0 && linhas > 0 && bombas < linhas * colunas && bombas > 0 && colunas <= 50 && linhas <= 50)
@@ -20,6 +22,7 @@ bool campoValido(int colunas, int linhas, int bombas)
     }
 }
 
+// Salva o campo minado no arquivo, sobrescrevendo o jogo anterior
 void salvarCampo(bool (&v)[50][50], int linhas, int colunas, const char nome_arquivo[])
 {
     // DEBUG - tutu, isa aqui. testei e deu duplicidade de impressao com a main nesse erro aqui embaixo
@@ -43,7 +46,7 @@ void salvarCampo(bool (&v)[50][50], int linhas, int colunas, const char nome_arq
     arquivo.close();
 }
 
-// distribuição aleatória das bombas
+// Distribui as bombas aleatoriamente
 void bombasAleatorias(int bombas, int linhas, int colunas)
 {
     // gerar número aleatório para a coluna e para linha que indicam a posição de cada bomba
@@ -62,6 +65,7 @@ void bombasAleatorias(int bombas, int linhas, int colunas)
     salvarCampo(matriz_bombas, linhas, colunas, "campo.txt");
 }
 
+// Verifica se o arquivo do campo minado é valido
 int lerCampo(bool (&v)[50][50], const char nome_arquivo[], int &linhas, int &colunas)
 {
     ifstream arquivo(nome_arquivo);
@@ -116,6 +120,7 @@ int lerCampo(bool (&v)[50][50], const char nome_arquivo[], int &linhas, int &col
     return bombas;
 }
 
+//
 void matrizNumeros(int **(&matriz_num), bool **(&matriz_bombas), int linhas, int colunas)
 {
     for (int i = 0; i < linhas; i++)
@@ -170,6 +175,54 @@ void matrizNumeros(int **(&matriz_num), bool **(&matriz_bombas), int linhas, int
     }
 }
 
+// LAURA-COMECEI AQUI
+int revelarPosicao(int tam[2], int pos[2], bool matriz_bombas[50][50], bool matriz_reveladas[50][50], int matriz_num[50][50])
+{
+    int i = pos[0];
+    int j = pos[1];
+
+    // fora do tabuleiro ou ja revelada
+    if (i < 0 || i >= tam[0] || j < 0 || j >= tam[1] || matriz_reveladas[i][j])
+        return 0;
+
+    matriz_reveladas[i][j] = true;
+
+    if (matriz_bombas[i][j])
+        return -1;
+
+    int total = 1;
+
+    // se nao tem bomba ao redor, revela os vizinhos
+    if (matriz_num[i][j] == 0)
+    {
+        for (int a = -1; a <= 1; a++)
+        {
+            for (int b = -1; b <= 1; b++)
+            {
+                int novo[2] = {i + a, j + b};
+                total += revelarPosicao(tam, novo, matriz_bombas, matriz_reveladas, matriz_num);
+            }
+        }
+    }
+    return total;
+}
+
+bool alternarBandeira(int tam[2], int pos[2], bool matriz_reveladas[50][50], bool matriz_bandeiras[50][50])
+{
+    int i = pos[0];
+    int j = pos[1];
+
+    if (i < 0 || i >= tam[0] || j < 0 || j >= tam[1] || matriz_reveladas[i][j])
+        return true; // posicao invalida
+
+    matriz_bandeiras[i][j] = !matriz_bandeiras[i][j];
+    return false;
+}
+// LAURA-PAREI AQUI
+
+// FUNÇÕES DE IMPRESSÃO
+
+// Imprime a introdução do jogo
 void imprimeIntroducao()
 {
     cout << "===============================================================" << endl;
@@ -200,6 +253,7 @@ void imprimeIntroducao()
     cout << endl;
 }
 
+// Imprime as opções do jogador
 char imprimeOpcoes()
 {
     char opc;
@@ -221,6 +275,7 @@ char imprimeOpcoes()
     return opc;
 }
 
+// Imprime o resultado final
 void imprimeResultado(bool ganhou)
 {
     cout << endl;
@@ -247,7 +302,7 @@ void imprimeResultado(bool ganhou)
     cout << endl;
 }
 
-// DEBUG precisa de ajustes
+// Imprime o campo minado atual | DEBUG ISA - Precisa de ajustes
 void imprimeCampo(int linhas, int colunas, int bombas, bool matriz_bombas[50][50], bool matriz_bandeiras[50][50], bool matriz_reveladas[50][50], int matriz_num[50][50])
 {
     int marcadas = 0;
@@ -311,54 +366,11 @@ void imprimeCampo(int linhas, int colunas, int bombas, bool matriz_bombas[50][50
     cout << endl;
 }
 
-// LAURA-COMECEI AQUI
-int revelarPosicao(int tam[2], int pos[2], bool matriz_bombas[50][50], bool matriz_reveladas[50][50], int matriz_num[50][50])
-{
-    int i = pos[0];
-    int j = pos[1];
-
-    // fora do tabuleiro ou ja revelada
-    if (i < 0 || i >= tam[0] || j < 0 || j >= tam[1] || matriz_reveladas[i][j])
-        return 0;
-
-    matriz_reveladas[i][j] = true;
-
-    if (matriz_bombas[i][j])
-        return -1;
-
-    int total = 1;
-
-    // se nao tem bomba ao redor, revela os vizinhos
-    if (matriz_num[i][j] == 0)
-    {
-        for (int a = -1; a <= 1; a++)
-        {
-            for (int b = -1; b <= 1; b++)
-            {
-                int novo[2] = {i + a, j + b};
-                total += revelarPosicao(tam, novo, matriz_bombas, matriz_reveladas, matriz_num);
-            }
-        }
-    }
-    return total;
-}
-
-bool alternarBandeira(int tam[2], int pos[2], bool matriz_reveladas[50][50], bool matriz_bandeiras[50][50])
-{
-    int i = pos[0];
-    int j = pos[1];
-
-    if (i < 0 || i >= tam[0] || j < 0 || j >= tam[1] || matriz_reveladas[i][j])
-        return true; // posicao invalida
-
-    matriz_bandeiras[i][j] = !matriz_bandeiras[i][j];
-    return false;
-}
-// LAURA-PAREI AQUI
-
+// FUNÇÃO PRINCIPAL
 int main()
 {
-    srand(time(0)); // quando executar o programa em momentos diferentes, ele tem sementes diferentes
+    // Quando executar o programa em momentos diferentes, ele tem sementes diferentes
+    srand(time(0));
     bool opcao_jogar = false;
     char opcao_matriz;
     int linhas = 0;
@@ -372,8 +384,9 @@ int main()
 
     imprimeIntroducao();
 
+    // Loop de uso/reutilizacao do programa
     do
-    { // loop de uso/reutilizacao do programa
+    { 
         opcao_jogar = false;
         cout << "Voce deseja utilizar uma grade pre-pronta?" << endl;
         cout << " [S] Sim (escolher dificuldade)" << endl;
