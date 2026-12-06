@@ -188,7 +188,9 @@ void imprimeIntroducao() {
     cout << "nenhuma PROVA SURPRESA (as bombas do jogo)." << endl;
     cout << endl;
     cout << "COMO JOGAR?" << endl;
-    cout << "A cada jogada você vai indicar uma"
+    cout << "A cada jogada, escolha se quer revelar um dia [R] ou marcar" << endl;
+    cout << "uma suspeita com bandeira [F]. Depois, informe a linha e a" << endl;
+    cout << "coluna desejadas." << endl;
     cout << endl;
     cout << "LEGENDA DO TABULEIRO:" << endl;
     cout << "  - [.] Casa fechada (pode ser aula normal ou prova surpresa)." << endl;
@@ -295,6 +297,7 @@ int main()
 {   
     srand(time(0));//quando executar o programa em momentos diferentes, ele tem sementes diferentes 
     bool opcao_jogar = false;
+    char opcao_matriz;
     int linhas = 0;
     int colunas = 0;
     int bombas=0;
@@ -390,7 +393,7 @@ int main()
         }
 
         imprimeCampo(linhas, colunas, bombas, matriz_bombas, matriz_bandeiras, matriz_reveladas, matriz_num); //DEBUG
-        imprimeOpcoes;
+        imprimeOpcoes ();
         
     } while(opcao_jogar == true);
 
