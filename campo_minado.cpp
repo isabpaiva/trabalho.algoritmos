@@ -4,7 +4,6 @@
 #include <fstream>
 #include <cstring>
 #include <iomanip>
-#include <chrono>
 
 using namespace std;
 
@@ -377,12 +376,12 @@ int main()
     { // loop de uso/reutilizacao do programa
         opcao_jogar = false;
         cout << "Voce deseja utilizar uma grade pre-pronta?" << endl;
-        cout << "[S] Sim (escolher dificuldade)" << endl;
-        cout << "[N] Nao (montar grade personalizada)" << endl;
+        cout << " [S] Sim (escolher dificuldade)" << endl;
+        cout << " [N] Nao (montar grade personalizada)" << endl;
         cout << "> Digite sua opcao: ";
         cin >> opcao_matriz;
 
-        // DEBUG validacao
+        // DEBUG validacao do tutu
         switch (opcao_matriz)
         {
         case 's':
@@ -391,9 +390,9 @@ int main()
             char dif;
             cout << endl;
             cout << "Escolha a dificuldade do seu semestre:" << endl;
-            cout << "[F] Facil || Grade YxY e Z provas" << endl;
-            cout << "[M] Medio || Grade YxY e Z provas" << endl;
-            cout << "[D] Dificil || Grade YxY e Z provas" << endl;
+            cout << " [F] Facil || Grade YxY e Z provas" << endl; //DEBUG completar com que o tutu fizer
+            cout << " [M] Medio || Grade YxY e Z provas" << endl; //DEBUG completar com que o tutu fizer
+            cout << " [D] Dificil || Grade YxY e Z provas" << endl; //DEBUG completar com que o tutu fizer
             cout << "> Digite sua opcao: ";
             cin >> dif;
 
@@ -401,7 +400,7 @@ int main()
                    dif != 'm' && dif != 'M' &&
                    dif != 'd' && dif != 'D')
             {
-                cout << "Dificuldade invalida! Digite F, M ou D: ";
+                cout << "[AVISO] Dificuldade invalida! Digite F, M ou D: ";
                 cin >> dif;
             }
 
@@ -438,7 +437,7 @@ int main()
                 if (!campoValido(colunas, linhas, bombas))
                 {
                     cout << endl
-                         << "ERRO: Falha na matricula! Esse calendario academico e impossivel. Tente novamente." << endl
+                         << "[AVISO] Falha na matricula! Esse calendario academico e impossivel. Tente novamente." << endl
                          << endl;
                 }
 
@@ -460,7 +459,7 @@ int main()
         {
             // return 0; //DEBUG - isso finaliza o programa ao inves de pedir uma matriz nova
             cout << endl
-                 << "ERRO: ocorreu algum erro na leitura/criacao da grade (campo minado)." << endl;
+                 << "[ERRO] Ocorreu algum erro na leitura/criacao da grade (campo minado)." << endl;
             opcao_jogar = true;
             continue;
         }
@@ -480,7 +479,7 @@ int main()
                 matriz_bandeiras[i][j] = false;
             }
 
-        matrizNumeros(TENHO QUE COMPLETAR);
+        matrizNumeros //(TENHO QUE COMPLETAR);
 
         while (!ganhou && !perdeu)
         {
@@ -493,15 +492,15 @@ int main()
                 break;
             }
 
-            cout << "Digite qual a coluna da posicao desejada: ";
+            cout << "> Digite qual a coluna da posicao que deseja revelar: ";
             cin >> pos[1];
-            cout << "Digite qual a linha da posicao desejada: ";
+            cout << "> Digite qual a linha da posicao que deseja revelar: ";
             cin >> pos[0];
 
             // valida antes de acessar as matrizes
             if (pos[0] < 0 || pos[0] >= linhas || pos[1] < 0 || pos[1] >= colunas)
             {
-                cout << "Posicao invalida!" << endl;
+                cout << "[AVISO] Posicao invalida (fora da grade)! Digite um numero valido: " << endl;   // ISA - amiga só padronizei o cout, ta?
                 continue;
             }
 
@@ -509,7 +508,7 @@ int main()
             {
                 if (matriz_bandeiras[pos[0]][pos[1]])
                 {
-                    cout << "Tire a bandeira antes de revelar!" << endl;
+                    cout << " [AVISO] Esse dia esta com bandeira. Tire a bandeira antes de revelar. " << endl; // ISA - amiga só padronizei o coout, ta?
                 }
                 else
                 {
@@ -523,7 +522,7 @@ int main()
             else
             {
                 if (alternarBandeira(tam, pos, matriz_reveladas, matriz_bandeiras))
-                    cout << "Posicao invalida!" << endl;
+                    cout << "[AVISO] Posicao invalida (fora da grade)! Digite um numero valido: " << endl;         // ISA - amiga só padronizei o coout, ta?
             }
 
             if (cont_pos_reveladas == linhas * colunas - bombas)
@@ -532,11 +531,18 @@ int main()
 
         imprimeResultado(ganhou);
 
-        cout << "Deseja jogar novamente? (\"S\"/\"N\") ";
+        cout << endl;
+        cout << "Quer encarar outro semestre?" << endl;
+        cout << " [S] Sim" << endl;
+        cout << " [N] Nao" << endl;
+        cout << "> Digite sua opcao: " << endl;         // ISA - amiga só padronizei o coout, ta?
+     
         char outra;
         cin >> outra;
         opcao_jogar = (outra == 'S' || outra == 's');
         // LAURA-PAREI AQUI
+
+        opcao_jogar = (lerOpcao("SN") == 'S');
 
     } while (opcao_jogar == true);
 }
