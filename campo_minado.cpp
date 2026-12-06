@@ -591,8 +591,7 @@ int main()
         }
 
         imprimeResultado(ganhou,desistiu);
-
-        cout << endl;
+        
         cout << "Quer encarar outro semestre?" << endl;
         cout << " [S] Sim" << endl;
         cout << " [N] Nao" << endl;
