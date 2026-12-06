@@ -404,7 +404,6 @@ int main()
         cout << " [N] Nao (montar grade personalizada)" << endl;
         cout << "> Digite sua opcao: ";
         cin >> opcao_matriz; 
-        cout << endl; 
 
         // DEBUG validacao do tutu
         switch (opcao_matriz)
