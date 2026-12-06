@@ -4,6 +4,7 @@
 #include <fstream>
 #include <cstring>
 #include <iomanip>
+#include <chrono>
 
 using namespace std;
 
@@ -187,7 +188,9 @@ void imprimeIntroducao() {
     cout << "nenhuma PROVA SURPRESA (as bombas do jogo)." << endl;
     cout << endl;
     cout << "COMO JOGAR?" << endl;
-    cout << "A cada jogada você vai indicar uma"
+    cout << "A cada jogada, escolha se quer revelar um dia [R] ou marcar" << endl;
+    cout << "uma suspeita com bandeira [F]. Depois, informe a linha e a" << endl;
+    cout << "coluna desejadas." << endl;
     cout << endl;
     cout << "LEGENDA DO TABULEIRO:" << endl;
     cout << "  - [.] Casa fechada (pode ser aula normal ou prova surpresa)." << endl;
@@ -259,7 +262,7 @@ void imprimeCampo(int linhas, int colunas, bool matriz_bombas[50][50], bool matr
 
     cout << "    ";
     for (int j = 0; j < colunas; j++) {
-        cout << setw(2) << j << " ";
+        cout << setw(2) << j + 1 << " ";
     }
     cout << endl;
 
@@ -270,7 +273,7 @@ void imprimeCampo(int linhas, int colunas, bool matriz_bombas[50][50], bool matr
     cout << endl;
 
     for (int i = 0; i < linhas; i++) {
-        cout << setw(2) << i << " |";
+        cout << setw(2) << i + 1 << " |";
 
         for (int j = 0; j < colunas; j++) {
             if (matriz_reveladas[i][j]) {
@@ -311,7 +314,7 @@ int main()
         cout << "[S] Sim (escolher dificuldade)" << endl;
         cout << "[N] Nao (montar grade personalizada)" << endl;
         cout << "> Digite sua opcao: ";
-        cin << opcao_matriz;
+        cin >> opcao_matriz;
 
         //DEBUG validacao
         switch(opcao_matriz) {
@@ -388,7 +391,7 @@ int main()
             continue;
         }
 
-        imprimeCampo(linhas, colunas, matriz_bombas, matriz_bandeiras, matriz_reveladas, matriz_num); //DEBUG
+        imprimeCampo(linhas, colunas, bombas, matriz_bombas, matriz_bandeiras, matriz_reveladas, matriz_num); //DEBUG
         imprimeOpcoes;
         
     } while(opcao_jogar == true);
