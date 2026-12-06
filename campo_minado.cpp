@@ -30,6 +30,7 @@ void salvarCampo(bool (&v)[50][50], int linhas, int colunas, const char nome_arq
     ofstream arquivo(nome_arquivo);
     if (!arquivo.is_open())
     {
+        cout << endl;
         cout << "[ERRO] Nao foi possivel salvar a grade no arquivo." << endl;
         return;
     }
@@ -73,6 +74,7 @@ int lerCampo(bool (&v)[50][50], const char nome_arquivo[], int &linhas, int &col
 
     if (!arquivo.is_open())
     {
+        cout << endl;
         cout << "[ERRO] Nao foi possivel abrir o arquivo da grade." << endl;
         return -1;
     }
@@ -82,6 +84,7 @@ int lerCampo(bool (&v)[50][50], const char nome_arquivo[], int &linhas, int &col
     if (!arquivo || linhas <= 0 || colunas <= 0 ||
         linhas > 50 || colunas > 50)
     {
+        cout << endl;
         cout << "[ERRO] O arquivo tem dimensoes invalidas." << endl;
         arquivo.close();
         return -1;
@@ -96,6 +99,7 @@ int lerCampo(bool (&v)[50][50], const char nome_arquivo[], int &linhas, int &col
         {
             if (!(arquivo >> valor) || (valor != 0 && valor != 1))
             {
+                cout << endl;
                 cout << "[ERRO] O arquivo tem valores invalidos no campo." << endl;
                 arquivo.close();
                 return -1;
@@ -114,6 +118,7 @@ int lerCampo(bool (&v)[50][50], const char nome_arquivo[], int &linhas, int &col
 
     if (!campoValido(colunas, linhas, bombas))
     {
+        cout << endl;
         cout << "[ERRO] O campo do arquivo e impossivel de jogar." << endl;
         return -1;
     }
@@ -253,7 +258,6 @@ void imprimeIntroducao()
     cout << " [B] PROVA SURPRESA! Voce reprova na hora e perde o jogo." << endl;
     cout << endl;
     cout << "Esta pronto(a)? Vamos montar sua grade!" << endl;
-    cout << endl;
 }
 
 // Imprime as opções do jogador
@@ -271,6 +275,7 @@ char imprimeOpcoes()
            opc != 'f' && opc != 'F' &&
            opc != 's' && opc != 'S')
     {
+        cout << endl;
         cout << "[AVISO] Opcao invalida! Digite apenas R, F ou S: ";
         cin >> opc;
     }
@@ -424,6 +429,7 @@ int main()
                    dif != 'm' && dif != 'M' &&
                    dif != 'd' && dif != 'D')
             {
+                cout << endl;
                 cout << "[AVISO] Dificuldade invalida! Digite F, M ou D: ";
                 cin >> dif;
             }
@@ -472,6 +478,7 @@ int main()
             break;
 
         default:
+            cout << endl;
             cout << "[AVISO] Opcao invalida! Digite S ou N." << endl;
             // return 0; //DEBUG - isso finaliza o programa ao inves de pedir um comando novo
             opcao_jogar = true;
@@ -482,8 +489,6 @@ int main()
         if (bombas == -1)
         {
             // return 0; //DEBUG - isso finaliza o programa ao inves de pedir uma matriz nova
-            cout << endl
-                 << "[ERRO] Ocorreu algum erro na leitura/criacao da grade (campo minado)." << endl;
             opcao_jogar = true;
             continue;
         }
@@ -533,6 +538,7 @@ int main()
             // valida antes de acessar as matrizes
             if (pos[0] < 0 || pos[0] >= linhas || pos[1] < 0 || pos[1] >= colunas)
             {
+                cout << endl;
                 cout << "[AVISO] Posicao invalida (fora da grade)! Tente novamente. " << endl; // ISA - amiga só padronizei o cout, ta?
                 continue;
             }
@@ -541,9 +547,11 @@ int main()
             {
                 if (matriz_bandeiras[pos[0]][pos[1]])
                 {
+                    cout << endl;
                     cout << "[AVISO] Esse dia esta com bandeira. Tire a bandeira antes de revelar." << endl;   // ISA - amiga só padronizei o cout, ta?
 
                 } else if (matriz_reveladas[pos[0]][pos[1]]) {
+                    cout << endl;
                     cout << "[AVISO] Esse dia ja foi revelado. Escolha outro." << endl;
 
                 } else {
@@ -557,7 +565,8 @@ int main()
             else
             {
                 if (alternarBandeira(tam, pos, matriz_reveladas, matriz_bandeiras))
-                    cout << "[AVISO] Esse dia ja foi revelado, nao da pra colocar bandeira." << endl;
+                cout << endl;
+                cout << "[AVISO] Esse dia ja foi revelado, nao da pra colocar bandeira." << endl;
             }
 
             if (cont_pos_reveladas == linhas * colunas - bombas)
