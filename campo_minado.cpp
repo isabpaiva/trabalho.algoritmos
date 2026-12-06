@@ -398,6 +398,7 @@ int main()
     do
     { 
         opcao_jogar = false;
+        cout << endl;
         cout << "Voce deseja utilizar uma grade pre-pronta?" << endl;
         cout << " [S] Sim (escolher dificuldade)" << endl;
         cout << " [N] Nao (montar grade personalizada)" << endl;
@@ -591,6 +592,7 @@ int main()
 
         imprimeResultado(ganhou,desistiu);
 
+        cout << endl;
         cout << "Quer encarar outro semestre?" << endl;
         cout << " [S] Sim" << endl;
         cout << " [N] Nao" << endl;
