@@ -245,8 +245,7 @@ void imprimeResultado(bool ganhou) {
 }
 
 //DEBUG precisa de ajustes
-void imprimeCampo(int linhas, int colunas, bool matriz_bombas[50][50], bool matriz_bandeiras[50][50], bool matriz_reveladas[50][50], int matriz_num[50][50]) {
-    cout << endl;
+void imprimeCampo(int linhas, int colunas, int bombas, bool matriz_bombas[50][50], bool matriz_bandeiras[50][50], bool matriz_reveladas[50][50], int matriz_num[50][50]) {
     int marcadas = 0;
     for (int i = 0; i < linhas; i++) {
         for (int j = 0; j < colunas; j++) {
@@ -302,7 +301,7 @@ int main()
     int colunas = 0;
     int bombas=0;
     char nome_arquivo[100];
-    int matriz_num[50][50];
+    int matriz_num[50][50]={};
     bool matriz_bombas[50][50]={};
     bool matriz_reveladas[50][50]={};
     bool matriz_bandeiras[50][50]={};
@@ -377,7 +376,7 @@ int main()
                 break;
 
             default:
-                cout<<"Opção inválida"<<endl;
+                cout<<"Opcao invalida"<<endl;
                 //return 0; //DEBUG - isso finaliza o programa ao inves de pedir um comando novo
                 opcao_jogar = true;
                 continue;
