@@ -455,7 +455,8 @@ int main()
         case 'n':
         case 'N':
             do
-            {
+            {   
+                cout << endl;
                 cout << "Informe as propriedades da sua grade aleatoria:" << endl;                
                 cout << "> Quantas semanas de aula (linhas) tera seu semestre? No maximo 50: ";
                 cin >> linhas;
@@ -565,6 +566,7 @@ int main()
                 if (alternarBandeira(tam, pos, matriz_reveladas, matriz_bandeiras)) {
                 cout << endl;
                 cout << "[AVISO] Esse dia ja foi revelado, nao da pra colocar bandeira." << endl;
+                }
             }
 
             if (cont_pos_reveladas == linhas * colunas - bombas)
