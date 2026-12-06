@@ -9,7 +9,8 @@ using namespace std;
 
 // FUNÇÕES INDISPENSÁVEIS PARA A FUNCIONALIDADE DO JOGO
 
-// Valida a existência do campo minado, ou seja, se o tamanho da matriz e a quantidade de bombas sao validos
+// Valida a existência do campo minado, ou seja, se o tamanho da matriz e a quantidade de bombas 
+// sao validos
 bool campoValido(int colunas, int linhas, int bombas)
 {
     if (colunas > 0 && linhas > 0 && bombas < linhas * colunas && bombas > 0 && colunas <= 50 && linhas <= 50)
@@ -25,11 +26,11 @@ bool campoValido(int colunas, int linhas, int bombas)
 // Salva o campo minado no arquivo, sobrescrevendo o jogo anterior
 void salvarCampo(bool (&v)[50][50], int linhas, int colunas, const char nome_arquivo[])
 {
-    // DEBUG - tutu, isa aqui. testei e deu duplicidade de impressao com a main nesse erro aqui embaixo
+
     ofstream arquivo(nome_arquivo);
     if (!arquivo.is_open())
     {
-        cout << "Erro ao abrir o arquivo!" << endl;
+        cout << "[ERRO] Nao foi possivel salvar a grade no arquivo." << endl;
         return;
     }
     arquivo << linhas << " " << colunas << endl;
@@ -81,7 +82,7 @@ int lerCampo(bool (&v)[50][50], const char nome_arquivo[], int &linhas, int &col
     if (!arquivo || linhas <= 0 || colunas <= 0 ||
         linhas > 50 || colunas > 50)
     {
-        cout << "Dimensoes invalidas!" << endl;
+        cout << "[ERRO] O arquivo tem dimensoes invalidas." << endl;
         arquivo.close();
         return -1;
     }
@@ -95,7 +96,7 @@ int lerCampo(bool (&v)[50][50], const char nome_arquivo[], int &linhas, int &col
         {
             if (!(arquivo >> valor) || (valor != 0 && valor != 1))
             {
-                cout << "Erro na leitura do campo!" << endl;
+                cout << "[ERRO] Nao foi possivel salvar a grade no arquivo." << endl;
                 arquivo.close();
                 return -1;
             }
@@ -113,7 +114,7 @@ int lerCampo(bool (&v)[50][50], const char nome_arquivo[], int &linhas, int &col
 
     if (!campoValido(colunas, linhas, bombas))
     {
-        cout << "Campo invalido!" << endl;
+        cout << "[ERRO] O campo do arquivo e impossivel de jogar." << endl;
         return -1;
     }
 
@@ -175,9 +176,8 @@ void matrizNumeros(int **(&matriz_num), bool **(&matriz_bombas), int linhas, int
     }
 }
 
-/* Revela a posicao escolhida e, se nao tiver bomba ao redor, abre os vizinhos automaticamente. 
-Retorna quantas casas abriu, ou -1 se for bomba */ 
-// LAURA-COMECEI AQUI
+// Revela a posicao escolhida e, se nao tiver bomba ao redor, abre os vizinhos automaticamente. 
+// Retorna quantas casas abriu, ou -1 se for bomba
 int revelarPosicao(int tam[2], int pos[2], bool matriz_bombas[50][50], bool matriz_reveladas[50][50], int matriz_num[50][50])
 {
     int i = pos[0];
@@ -221,7 +221,6 @@ bool alternarBandeira(int tam[2], int pos[2], bool matriz_reveladas[50][50], boo
     matriz_bandeiras[i][j] = !matriz_bandeiras[i][j];
     return false;
 }
-// LAURA-PAREI AQUI
 
 // FUNÇÕES DE IMPRESSÃO
 
@@ -237,20 +236,21 @@ void imprimeIntroducao()
     cout << "O semestre comecou e o calendario esta cheio de armadilhas." << endl;
     cout << endl;
     cout << "OBJETIVO:" << endl;
-    cout << "Abrir todas as casas seguras do semestre sem pisar em" << endl;
+    cout << "Abrir todos os dias seguros do semestre sem cair em" << endl;
     cout << "nenhuma PROVA SURPRESA (as bombas do jogo)." << endl;
     cout << endl;
     cout << "COMO JOGAR?" << endl;
     cout << "A cada jogada, escolha se quer revelar um dia [R] ou marcar" << endl;
-    cout << "uma suspeita com bandeira [F]. Depois, informe a linha e a" << endl;
-    cout << "coluna desejadas." << endl;
+    cout << "uma suspeita com bandeira [F]. Depois, informe a coluna e a" << endl;
+    cout << "linha desejadas, contando a partir de 1." << endl;
     cout << endl;
     cout << "LEGENDA DO TABULEIRO:" << endl;
-    cout << "  - [.] Casa fechada (pode ser aula normal ou prova surpresa)." << endl;
-    cout << "  - [0] Dia tranquilo! Nenhuma prova ao redor." << endl;
-    cout << "  - [1 a 8] Indica quantas provas estao escondidas ao redor." << endl;
-    cout << "  - [F] BANDEIRA para voce marcar onde ha suspeita de prova e nao esquecer de estudar." << endl;
-    cout << "  - [B] PROVA SURPRESA! Voce reprova na hora e perde o jogo." << endl;
+    cout << " [.] Casa fechada (pode ser aula normal ou prova surpresa)." << endl;
+    cout << " [0] Dia tranquilo! Nenhuma prova ao redor." << endl;
+    cout << " [1 a 8] Indica quantas provas estao escondidas ao redor." << endl;
+    cout << " [F] BANDEIRA para voce marcar onde ha suspeita de prova" << endl;
+    cout << "     e nao esquecer de estudar." << endl;
+    cout << " [B] PROVA SURPRESA! Voce reprova na hora e perde o jogo." << endl;
     cout << endl;
     cout << "Esta pronto(a)? Vamos montar sua grade!" << endl;
     cout << endl;
@@ -261,17 +261,17 @@ char imprimeOpcoes()
 {
     char opc;
     cout << endl;
-    cout << "[R] Para revelar um dia (e torcer para nao ter prova)" << endl;
-    cout << "[F] Marcar possivel prova (bandeira)" << endl;
-    cout << "[S] Sair do jogo" << endl;
+    cout << " [R] Revelar um dia (e torcer para nao ter prova)" << endl;
+    cout << " [F] Marcar ou desmarcar possivel prova (bandeira)" << endl;
+    cout << " [S] Sair do jogo" << endl;
     cout << "> Digite sua opcao: ";
     cin >> opc;
-
+    
     while (opc != 'r' && opc != 'R' &&
            opc != 'f' && opc != 'F' &&
            opc != 's' && opc != 'S')
     {
-        cout << "Opcao invalida! Digite R, F ou S: ";
+        cout << "[AVISO] Opcao invalida! Digite apenas R, F ou S: ";
         cin >> opc;
     }
 
@@ -279,10 +279,19 @@ char imprimeOpcoes()
 }
 
 // Imprime o resultado final
-void imprimeResultado(bool ganhou)
+void imprimeResultado(bool ganhou, bool desistiu)
 {
     cout << endl;
-    if (ganhou)
+    if (desistiu)
+    {
+        cout << "===============================================================" << endl;
+        cout << "|                      SEMESTRE TRANCADO                      |" << endl;
+        cout << "===============================================================" << endl;
+        cout << "Voce saiu antes do fim. Sem reprovacao, mas tambem sem ferias." << endl;
+        cout << endl;
+        cout << "STATUS: TRANCADO(A)." << endl;
+    }
+    else if (ganhou)
     {
         cout << "===============================================================" << endl;
         cout << "|                  *** FERIAS MERECIDAS! ***                  |" << endl;
@@ -295,7 +304,7 @@ void imprimeResultado(bool ganhou)
     else
     {
         cout << "===============================================================" << endl;
-        cout << "|                XXX  PROVA SURPRESA!  XXX                     |" << endl;
+        cout << "|                   XXX PROVA SURPRESA! XXX                   |" << endl;
         cout << "===============================================================" << endl;
         cout << "Voce abriu o dia errado e deu de cara com uma prova de" << endl;
         cout << "Algoritmos sem ter estudado nada." << endl;
@@ -366,7 +375,6 @@ void imprimeCampo(int linhas, int colunas, int bombas, bool matriz_bombas[50][50
         }
         cout << endl;
     }
-    cout << endl;
 }
 
 // FUNÇÃO PRINCIPAL
@@ -442,12 +450,12 @@ int main()
         case 'N':
             do
             {
-                cout << "Para gerar uma grade (campo minado) aleatorio informe as propriedades desejadas: " << endl;
-                cout << "> Quantas semanas de aula (linhas) tera seu semestre? ";
+                cout << "Informe as propriedades da sua grade aleatoria:" << endl;                
+                cout << "> Quantas semanas de aula (linhas) tera seu semestre? No maximo 50: ";
                 cin >> linhas;
-                cout << "> Quantos dias de aula por semana (colunas)? "; // DEBUG sendo dias de aula por semana vai dar pra ter mais de 7 aulas por dia considerando 50 como valor maximo kkkkkk, mas pode deixar assim nao precisa fazer muito sentido nao
+                cout << "> Quantas aulas por semana (colunas)? No maximo 50: ";
                 cin >> colunas;
-                cout << "> Quantas provas surpresa (bombas) o professor escondeu? ";
+                cout << "> Quantas provas surpresa (bombas) o professor escondeu? No maximo " << linhas * colunas - 1 << ": ";
                 cin >> bombas;
 
                 if (!campoValido(colunas, linhas, bombas))
@@ -464,7 +472,7 @@ int main()
             break;
 
         default:
-            cout << "Opcao invalida" << endl;
+            cout << "[AVISO] Opcao invalida! Digite S ou N." << endl;
             // return 0; //DEBUG - isso finaliza o programa ao inves de pedir um comando novo
             opcao_jogar = true;
             continue;
@@ -484,7 +492,8 @@ int main()
         int tam[2] = {linhas, colunas};
         int pos[2];
         int cont_pos_reveladas = 0;
-        bool ganhou = false, perdeu = false;
+        bool ganhou = false, perdeu = false, desistiu = false;  
+        //DEBUG amiga lembrei de adicionar o desistiu, prq vai ter um sair ne.
 
         // zera tudo para um jogo novo
         for (int i = 0; i < 50; i++)
@@ -504,19 +513,27 @@ int main()
 
             if (opc == 's' || opc == 'S')
             {
-                perdeu = true;
+                desistiu = true;
                 break;
             }
 
-            cout << "> Digite qual a coluna da posicao que deseja revelar: ";
+            /* DEBUG - Isa aqui. Lalau,  aqui embaixo alem de mudar o cout colocando instrucoes de digitacao, mudei um trem tbm.
+            O tabuleiro mostra as colunas e linhas comecando em 1, entao o jogador digita a partir de 1.
+            Mas a matriz comeca no indice 0, por isso coloquei o pos[1]-- e o pos[0]-- depois de cada cin,
+            pra converter o numero digitado no indice certo. Sem isso abria a casa do lado. */
+
+            cout << "> Digite a coluna (de 1 a " << colunas << "): ";
             cin >> pos[1];
-            cout << "> Digite qual a linha da posicao que deseja revelar: ";
+            pos[1]--;
+            cout << "> Digite a linha (de 1 a " << linhas << "): ";
             cin >> pos[0];
+            pos[0]--;
+
 
             // valida antes de acessar as matrizes
             if (pos[0] < 0 || pos[0] >= linhas || pos[1] < 0 || pos[1] >= colunas)
             {
-                cout << "[AVISO] Posicao invalida (fora da grade)! Digite um numero valido: " << endl;   // ISA - amiga só padronizei o cout, ta?
+                cout << "[AVISO] Esse dia esta com bandeira. Tire a bandeira antes de revelar." << endl;   // ISA - amiga só padronizei o cout, ta?
                 continue;
             }
 
@@ -524,7 +541,7 @@ int main()
             {
                 if (matriz_bandeiras[pos[0]][pos[1]])
                 {
-                    cout << " [AVISO] Esse dia esta com bandeira. Tire a bandeira antes de revelar. " << endl; // ISA - amiga só padronizei o coout, ta?
+                    cout << "[AVISO] Posicao invalida (fora da grade)! Digite um numero valido: " << endl;         // ISA - amiga só padronizei o coout, ta?
                 }
                 else
                 {
@@ -538,27 +555,49 @@ int main()
             else
             {
                 if (alternarBandeira(tam, pos, matriz_reveladas, matriz_bandeiras))
-                    cout << "[AVISO] Posicao invalida (fora da grade)! Digite um numero valido: " << endl;         // ISA - amiga só padronizei o coout, ta?
+                    cout << "[AVISO] Esse dia ja foi revelado, nao da pra colocar bandeira." << endl;
             }
 
             if (cont_pos_reveladas == linhas * colunas - bombas)
                 ganhou = true;
         }
 
-        imprimeResultado(ganhou);
+                if (!desistiu) {
+                    for (int i = 0; i < linhas; i++)
+                    {
+                        for (int j = 0; j < colunas; j++)
+                        {
+                            if (matriz_bombas[i][j])
+                            {
+                                if (perdeu)
+                                {
+                                    matriz_reveladas[i][j] = true;
+                                }
+                                else
+                                {
+                                    matriz_bandeiras[i][j] = true;
+                                }
+                            }
+                        }
+                    }
+
+        cout << endl;
+        cout << "CALENDARIO FINAL:" << endl;
+        imprimeCampo(linhas, colunas, bombas, matriz_bombas, matriz_bandeiras, matriz_reveladas, matriz_num);
+        
+        }
+
+        imprimeResultado(ganhou,desistiu);
 
         cout << endl;
         cout << "Quer encarar outro semestre?" << endl;
         cout << " [S] Sim" << endl;
         cout << " [N] Nao" << endl;
-        cout << "> Digite sua opcao: " << endl;         // ISA - amiga só padronizei o coout, ta?
-     
+        cout << "> Digite sua opcao: ";         // ISA - amiga só padronizei o coout, ta?
         char outra;
         cin >> outra;
         opcao_jogar = (outra == 'S' || outra == 's');
         // LAURA-PAREI AQUI
-
-        opcao_jogar = (lerOpcao("SN") == 'S');
 
     } while (opcao_jogar == true);
 }
