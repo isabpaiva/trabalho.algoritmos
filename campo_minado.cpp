@@ -311,7 +311,6 @@ void imprimeResultado(bool ganhou, bool desistiu)
         cout << endl;
         cout << "STATUS: REPROVADO(A)! Encontro marcado com o Lugao no proximo semestre." << endl;
     }
-    cout << endl;
 }
 
 // Imprime o campo minado atual
@@ -399,12 +398,12 @@ int main()
     do
     { 
         opcao_jogar = false;
-        cout << endl;
         cout << "Voce deseja utilizar uma grade pre-pronta?" << endl;
         cout << " [S] Sim (escolher dificuldade)" << endl;
         cout << " [N] Nao (montar grade personalizada)" << endl;
         cout << "> Digite sua opcao: ";
-        cin >> opcao_matriz;
+        cin >> opcao_matriz; 
+        cout << endl; 
 
         // DEBUG validacao do tutu
         switch (opcao_matriz)
@@ -591,7 +590,7 @@ int main()
         }
 
         imprimeResultado(ganhou,desistiu);
-        
+
         cout << "Quer encarar outro semestre?" << endl;
         cout << " [S] Sim" << endl;
         cout << " [N] Nao" << endl;
