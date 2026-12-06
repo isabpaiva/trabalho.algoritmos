@@ -549,11 +549,9 @@ int main()
                 {
                     cout << endl;
                     cout << "[AVISO] Esse dia esta com bandeira. Tire a bandeira antes de revelar." << endl;   // ISA - amiga só padronizei o cout, ta?
-
                 } else if (matriz_reveladas[pos[0]][pos[1]]) {
                     cout << endl;
                     cout << "[AVISO] Esse dia ja foi revelado. Escolha outro." << endl;
-
                 } else {
                     int novas = revelarPosicao(tam, pos, matriz_bombas, matriz_reveladas, matriz_num);
                     if (novas == -1)
@@ -564,7 +562,7 @@ int main()
             }
             else
             {
-                if (alternarBandeira(tam, pos, matriz_reveladas, matriz_bandeiras))
+                if (alternarBandeira(tam, pos, matriz_reveladas, matriz_bandeiras)) {
                 cout << endl;
                 cout << "[AVISO] Esse dia ja foi revelado, nao da pra colocar bandeira." << endl;
             }
