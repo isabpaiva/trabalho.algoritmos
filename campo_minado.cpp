@@ -189,7 +189,6 @@ int main()
                 }
             }
 
-            cout << cont_pos_reveladas << endl;
             if (cont_pos_reveladas == linhas * colunas - bombas)
                 ganhou = true;
         }
