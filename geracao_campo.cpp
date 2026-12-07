@@ -25,8 +25,6 @@ int getLinhasMatriz(char nome_arquivo[100])
 
     if (!arquivo.is_open())
     {
-        cout << endl;
-        cout << "[ERRO] Nao foi possivel abrir o arquivo da grade." << endl;
         return -1;
     }
 
@@ -42,8 +40,6 @@ int getColunasMatriz(char nome_arquivo[100])
 
     if (!arquivo.is_open())
     {
-        cout << endl;
-        cout << "[ERRO] Nao foi possivel abrir o arquivo da grade." << endl;
         return -1;
     }
 
