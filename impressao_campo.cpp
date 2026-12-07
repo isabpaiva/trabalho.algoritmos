@@ -26,7 +26,7 @@ void imprimeIntroducao()
     cout << endl;
     cout << "LEGENDA DO TABULEIRO:" << endl;
     cout << " [.] Casa fechada (pode ser aula normal ou prova surpresa)." << endl;
-    cout << " [0] Dia tranquilo! Nenhuma prova ao redor." << endl;
+    cout << " [ ] Dia tranquilo! Nenhuma prova ao redor." << endl;
     cout << " [1 a 8] Indica quantas provas estao escondidas ao redor." << endl;
     cout << " [F] BANDEIRA para voce marcar onde ha suspeita de prova" << endl;
     cout << "     e nao esquecer de estudar." << endl;
