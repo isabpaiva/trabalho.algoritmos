@@ -163,3 +163,18 @@ void imprimeCampo(int linhas, int colunas, int bombas, bool matriz_bombas[50][50
         cout << endl;
     }
 }
+
+// Lê e retorna um número inteiro com validação de entrada 
+int leInteiro()
+{
+    int valor;
+
+    while (!(cin >> valor)) 
+    {
+        cin.clear();
+        cin.ignore(1000, '\n'); // limpa o buffer do cin
+        cout << "[AVISO] Entrada inválida! Digite apenas numeros: ";
+    }
+
+    return valor;
+}

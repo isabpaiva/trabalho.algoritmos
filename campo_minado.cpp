@@ -87,11 +87,11 @@ int main()
                 cout << endl;
                 cout << "Informe as propriedades da sua grade aleatoria:" << endl;                
                 cout << "> Quantas semanas de aula (linhas) tera seu semestre? No maximo 50: ";
-                cin >> linhas;
+                linhas = leInteiro();
                 cout << "> Quantas aulas por semana (colunas)? No maximo 50: ";
-                cin >> colunas;
+                colunas = leInteiro();
                 cout << "> Quantas provas surpresa (bombas) o professor escondeu? No maximo " << linhas * colunas - 1 << ": ";
-                cin >> bombas;
+                bombas = leInteiro();
 
                 if (!campoValido(colunas, linhas, bombas))
                 {
@@ -152,11 +152,9 @@ int main()
             }
 
             cout << "> Digite a coluna (de 1 a " << colunas << "): ";
-            cin >> pos[1];
-            pos[1]--;
+            pos[1] = leInteiro() - 1;
             cout << "> Digite a linha (de 1 a " << linhas << "): ";
-            cin >> pos[0];
-            pos[0]--;
+            pos[0] = leInteiro() - 1;
 
 
             // valida antes de acessar as matrizes
