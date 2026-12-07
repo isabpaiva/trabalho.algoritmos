@@ -71,7 +71,7 @@ void imprimeResultado(bool ganhou, bool desistiu, int tempo_inicio)
         cout << "Voce saiu antes do fim. Sem reprovacao, mas tambem sem ferias." << endl;
         cout << endl;
         cout << "STATUS: TRANCADO(A)." << endl;
-        cout << "TEMPO: " << tempo_jogo/60 << ":" << tempo_jogo%60 << endl;
+        cout << "DURACAO DO SEMESTRE (TEMPO DE JOGO): " << tempo_jogo/60 << ":" << tempo_jogo%60 << endl;
     }
     else if (ganhou)
     {
@@ -82,7 +82,7 @@ void imprimeResultado(bool ganhou, bool desistiu, int tempo_inicio)
         cout << "e finalizou o semestre com sucesso." << endl;
         cout << endl;
         cout << "STATUS: APROVADO(A)! Pode fechar o terminal e ir descansar." << endl;
-        cout << "TEMPO: " << tempo_jogo/60 << ":" << tempo_jogo%60 << endl;
+        cout << "DURACAO DO SEMESTRE (TEMPO DE JOGO): " << tempo_jogo/60 << ":" << tempo_jogo%60 << endl;
     }
     else
     {
@@ -93,7 +93,7 @@ void imprimeResultado(bool ganhou, bool desistiu, int tempo_inicio)
         cout << "Algoritmos sem ter estudado nada." << endl;
         cout << endl;
         cout << "STATUS: REPROVADO(A)! Encontro marcado com o Lugao no proximo semestre." << endl;
-        cout << "TEMPO: " << tempo_jogo/60 << ":" << tempo_jogo%60 << endl;
+        cout << "DURACAO DO SEMESTRE (TEMPO DE JOGO): " << tempo_jogo/60 << ":" << tempo_jogo%60 << endl;
     }
 }
 
