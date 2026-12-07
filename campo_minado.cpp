@@ -138,6 +138,8 @@ int main()
 
         matrizNumeros(matriz_num, matriz_bombas, linhas, colunas);
 
+        int tempo_inicio = time(0);
+
         while (!ganhou && !perdeu)
         {
             imprimeCampo(linhas, colunas, bombas, matriz_bombas, matriz_bandeiras, matriz_reveladas, matriz_num);
@@ -217,7 +219,7 @@ int main()
         
         }
 
-        imprimeResultado(ganhou,desistiu);
+        imprimeResultado(ganhou,desistiu,tempo_inicio);
 
         cout << endl;
         cout << "Quer encarar outro semestre?" << endl;
