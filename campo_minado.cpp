@@ -171,11 +171,8 @@ int main()
                 {
                     cout << endl;
                     cout << "[AVISO] Esse dia esta com bandeira. Tire a bandeira antes de revelar." << endl;
-                } else if (matriz_reveladas[pos[0]][pos[1]]) {
-                    cout << endl;
-                    cout << "[AVISO] Esse dia ja foi revelado. Escolha outro." << endl;
                 } else {
-                    int novas = revelarPosicao(linhas, colunas, pos, matriz_bombas, matriz_reveladas, matriz_num);
+                    int novas = revelarPosicao(linhas, colunas, pos, matriz_bombas, matriz_reveladas, matriz_bandeiras, matriz_num);
                     if (novas <= -1)
                         perdeu = true;
                     else
@@ -190,6 +187,7 @@ int main()
                 }
             }
 
+            cout << cont_pos_reveladas << endl;
             if (cont_pos_reveladas == linhas * colunas - bombas)
                 ganhou = true;
         }
