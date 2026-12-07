@@ -227,6 +227,14 @@ int main()
         cout << "> Digite sua opcao: ";         
         char outra;
         cin >> outra;
+
+        while (outra != 'S' && outra != 's' && outra != 'N' && outra != 'n')
+        {
+            cout << endl;
+            cout << "[AVISO] Opcao invalida! Digite S ou N: ";
+            cin >> outra;
+        }
+
         opcao_jogar = (outra == 'S' || outra == 's');
 
     } while (opcao_jogar == true);
